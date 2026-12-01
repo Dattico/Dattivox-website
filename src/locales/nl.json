@@ -188,7 +188,8 @@
       "about": "Over ons",
       "bookDemo": "Boek een demo",
       "tryVoiceDemo": "Probeer de spraakdemo",
-      "language": "Taal wijzigen"
+      "language": "Taal wijzigen",
+      "menu": "Menu"
     },
     "hero": {
       "headline": "Elke klant krijgt een antwoord.",
@@ -198,7 +199,28 @@
       "liveLabel": "Lopende gesprekken",
       "checkAvailable": "Altijd beschikbaar",
       "checkMultilingual": "Meertalig",
-      "checkIntegrates": "Werkt met uw systemen"
+      "checkIntegrates": "Werkt met uw systemen",
+      "pressure": "Sommige dagen stopt de telefoon nooit met rinkelen.",
+      "pickup": "Ga je gang. Neem op.",
+      "pickupAria": "Neem op en spreek met Dattivox",
+      "after1": "Dat was één oproep minder voor uw team.",
+      "after2": "Stel u nu voor dat elke dag zo is.",
+      "discover": "Breng deze rust naar uw bedrijf",
+      "again": "Opnieuw bellen",
+      "retry": "Opnieuw proberen",
+      "end": "Ophangen",
+      "mute": "Dempen",
+      "unmute": "Dempen opheffen",
+      "liveNote": "Live demo · gebruikt uw microfoon",
+      "states": {
+        "requesting-mic": "Sta uw microfoon toe om te praten",
+        "connecting": "Verbinden…",
+        "listening": "Luistert",
+        "speaking": "Dattivox spreekt",
+        "ended": "Oproep beëindigd",
+        "error": "De oproep kon niet worden verbonden. Probeer opnieuw.",
+        "mic-denied": "Microfoon geblokkeerd. Sta hem toe in uw browser en neem opnieuw op."
+      }
     },
     "integrations": {
       "label": "Integreert rechtstreeks met de systemen die u al gebruikt —",

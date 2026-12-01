@@ -1,0 +1,198 @@
+/* Concept A hero — grey film → the purple curve → the red telephone.
+   Type: Montserrat only (Clash Display allowed for display if loaded). */
+
+.dvx-hero {
+  --ground: var(--brand-bg, #FAF7F2);
+  --ground-2: var(--brand-bg-soft, #F3EEE5);
+  --ink: var(--brand-ink, #1C2230);
+  --ink-soft: #4A5162;
+  --ink-contrast: #FAF7F2;
+  --line: rgba(28, 34, 48, 0.14);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --pad: clamp(20px, 6vw, 96px);
+  --hdr: 100px;
+  --band: 72px;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 680px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #C9C9CD;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  color: var(--ink);
+}
+.dvx-hero.flooded { --ink: #FAF7F2; --ink-soft: rgba(250, 247, 242, 0.82); --ink-contrast: #2A1846; --line: rgba(250, 247, 242, 0.22); }
+.dvx-hero button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.dvx-hero :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+/* ── World 1: the old film ── */
+.dvx-film { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 90% 80% at 45% 45%, #D8D8DB 0%, #C4C4C8 60%, #A9A9AE 100%); }
+.dvx-w-over { position: absolute; right: -4vw; bottom: 0; height: min(calc(100% - var(--hdr)), 860px); filter: grayscale(1) contrast(1.12) sepia(0.1) brightness(0.98); }
+.dvx-grain { position: absolute; left: -10%; top: -10%; width: 120%; height: 120%; pointer-events: none; mix-blend-mode: multiply; opacity: 0.2; animation: dvx-grain 1s steps(12) infinite; }
+@keyframes dvx-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -2%); } 60% { transform: translate(-2%, -3%); } 80% { transform: translate(3%, 1%); } 100% { transform: translate(0, 0); } }
+.dvx-flicker { position: absolute; inset: 0; pointer-events: none; background: #fff; opacity: 0; animation: dvx-flicker 2.6s ease-in-out infinite; }
+@keyframes dvx-flicker { 0%, 100% { opacity: 0; } 50% { opacity: 0.05; } }
+.dvx-scratch { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.6); animation: dvx-scratch 5s linear infinite; opacity: 0; }
+@keyframes dvx-scratch { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 0.6; } 70% { opacity: 0.25; } 100% { transform: translateX(90px); opacity: 0; } }
+.dvx-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 45% 50%, transparent 55%, rgba(30, 30, 34, 0.38) 100%); }
+
+/* ── World 2: colour (paper + her purple side) ── */
+.dvx-colour { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, var(--ground) 0%, var(--ground) 62%, var(--ground-2) 100%); will-change: clip-path; }
+.dvx-purple { position: absolute; inset: 0; will-change: clip-path; }
+.dvx-pf-light { position: absolute; inset: 0; background: linear-gradient(200deg, #A286B9 0%, #8C70A8 34%, #705392 66%, #4C2E76 100%); }
+.dvx-pf-deep { position: absolute; inset: 0; background: #4C2E76; opacity: 0; transition: opacity 0.7s var(--ease-out); }
+.flooded .dvx-pf-deep { opacity: 1; }
+.dvx-woman { position: absolute; pointer-events: none; transition: opacity 0.9s var(--ease-out), transform 1.2s var(--ease-out), filter 0.9s var(--ease-out); }
+.dvx-w-happy { right: -4vw; bottom: 0; height: min(calc(100% - var(--hdr)), 840px); opacity: 0; transform: translateY(14px); }
+/* the coffee source is 500px: never shown above 560 CSS px; cut edges fade into the purple */
+.dvx-w-coffee {
+  right: calc(max(3vw, 24px) + 40px); bottom: var(--band); height: min(560px, calc(100% - var(--hdr) - var(--band) - 120px));
+  opacity: 0; transform: translateY(10px); filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 14%);
+  mask-composite: intersect;
+}
+.scene-2 .dvx-w-happy { opacity: 1; transform: none; }
+.scene-3 .dvx-w-coffee { opacity: 1; transform: none; filter: none; }
+.scene-3 .dvx-w-happy { opacity: 0; }
+
+.dvx-edges { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.dvx-edges path { fill: none; }
+
+/* ── type ── */
+.dvx-copy { position: absolute; z-index: 5; left: var(--pad); right: var(--pad); top: calc(var(--hdr) + clamp(28px, 7svh, 84px)); pointer-events: none; }
+.dvx-copy button { pointer-events: auto; }
+.dvx-pressure {
+  position: absolute; left: 0; top: 0; margin: 0; max-width: 13em;
+  font-weight: 600; font-size: clamp(30px, 4.2vw, 64px); line-height: 1.08; letter-spacing: -0.02em; color: #26262B;
+  opacity: 0; transform: translateY(10px); filter: blur(4px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out), filter 0.45s var(--ease-out);
+}
+.dvx-pressure.on { opacity: 1; transform: none; filter: none; }
+.dvx-pressure.off { opacity: 0; transform: translateY(-8px); filter: blur(3px); visibility: hidden; transition-property: opacity, transform, filter, visibility; }
+
+.dvx-h1 {
+  margin: 0; font-family: 'Clash Display', 'Montserrat', system-ui, sans-serif; font-weight: 600;
+  font-size: clamp(42px, 6vw, 92px); line-height: 1; letter-spacing: -0.015em; color: var(--ink);
+  max-width: 11em; transition: color 0.6s var(--ease-out);
+}
+.dvx-l { display: block; opacity: 0; filter: blur(5px); transform: translateY(18px); }
+.landed .dvx-l { opacity: 1; filter: none; transform: none; transition: opacity 0.7s var(--ease-out), filter 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
+.landed .dvx-l2 { transition-delay: 0.12s; }
+.dvx-l2 { padding-left: 0.9em; }
+
+/* below the headline: the default content and the call UI share one grid cell (never overlap the page) */
+.dvx-stack { display: grid; margin-top: clamp(20px, 3.4svh, 40px); max-width: 560px; }
+.dvx-stack > * { grid-area: 1 / 1; }
+.dvx-below { transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out); }
+.dvx-below > * { opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out), color 0.6s var(--ease-out); }
+.scene-3 .dvx-below > * { opacity: 1; transform: none; }
+.on-call .dvx-below, .after .dvx-below, .failed .dvx-below { opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden; transition-property: opacity, transform, visibility; }
+.dvx-sub { margin: 0; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; font-weight: 500; color: var(--ink-soft); }
+
+.dvx-hero .dvx-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+  font-size: 15px; font-weight: 600; transition: transform 0.16s var(--ease-out), background 0.2s var(--ease-out), color 0.6s var(--ease-out), border-color 0.6s var(--ease-out);
+}
+.dvx-hero .dvx-btn:active { transform: scale(0.97); }
+.dvx-hero .dvx-btn-ink { background: var(--brand-accent, #4C2E76); color: #fff; }
+.dvx-hero .dvx-btn-ink:hover { background: #3A2359; }
+.flooded .dvx-btn-ink, .flooded .dvx-btn-ink:hover { background: #FAF7F2; color: #2A1846; }
+.dvx-hero .dvx-btn-line { border: 1.5px solid var(--ink); color: var(--ink); }
+.dvx-hero .dvx-btn-line[aria-pressed='true'] { background: var(--ink); color: var(--ink-contrast); }
+.dvx-hero .dvx-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--ink);
+  border-bottom: 2px solid var(--line); border-radius: 0; padding-bottom: 2px; min-height: 0; transition: border-color 0.2s var(--ease-out), color 0.2s;
+}
+.dvx-hero .dvx-link:hover { border-color: currentColor; }
+
+/* in-place conversation */
+.dvx-call { opacity: 0; transform: translateY(10px); pointer-events: none; visibility: hidden; transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out), visibility 0.35s; }
+.on-call .dvx-call, .after .dvx-call, .failed .dvx-call { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+.dvx-status { margin: 0; font-size: clamp(22px, 2vw, 30px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+.dvx-meta { display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.dvx-meta canvas { width: 120px; height: 24px; display: block; }
+.dvx-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.dvx-tag { display: block; margin-top: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.dvx-after h2 { margin: 0; font-weight: 700; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); }
+.dvx-after p { margin: 12px 0 0; font-size: 17px; color: var(--ink-soft); }
+.failed .dvx-after .dvx-status { font-size: 18px; }
+.dvx-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: 22px; }
+
+/* ── the telephone ── */
+.dvx-phone-layer { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.dvx-phone { position: absolute; left: 0; top: 0; will-change: transform; transform-origin: 50% 50%; }
+.dvx-phone svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dvx-phone-shadow { position: absolute; left: 0; top: 0; z-index: 6; width: var(--pw); height: calc(var(--pw) * 0.16); border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 10, 20, 0.38), rgba(30, 10, 20, 0)); filter: blur(8px); will-change: transform, opacity; pointer-events: none; }
+.dvx-cable { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; overflow: visible; }
+.dvx-hero .dvx-hit { position: absolute; left: 0; top: 0; z-index: 8; border-radius: 40% 40% 30% 30%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dvx-hero .dvx-hit:disabled { cursor: default; }
+.dvx-hero .dvx-hit:focus-visible { outline: 2px dashed var(--ink); outline-offset: 10px; }
+.dvx-hit:active ~ .dvx-phone-layer .dvx-phone { scale: 0.97; }
+/* the phone is the call button: a soft halo pulses behind it while it waits to be picked up */
+.dvx-hero .dvx-hit::before, .dvx-hero .dvx-hit::after {
+  content: ''; position: absolute; left: 50%; top: 55%; width: 96%; height: 104%; border-radius: 50%;
+  border: 1.5px solid rgba(214, 24, 30, 0.28); transform: translate(-50%, -50%) scale(0.8); opacity: 0; pointer-events: none;
+}
+.scene-3:not(.on-call):not(.after):not(.failed) .dvx-hit::before { animation: dvx-halo 2.6s var(--ease-out) 0.8s infinite; }
+.scene-3:not(.on-call):not(.after):not(.failed) .dvx-hit::after { animation: dvx-halo 2.6s var(--ease-out) 1.6s infinite; }
+.dvx-hero .dvx-hit:hover::before, .dvx-hero .dvx-hit:hover::after { animation-play-state: paused; }
+@keyframes dvx-halo { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.12); } }
+.dvx-invite {
+  position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; white-space: nowrap; will-change: transform;
+  font-size: clamp(15px, 1.2vw, 18px); font-weight: 600; color: var(--ink); opacity: 0; transition: opacity 0.5s var(--ease-out), color 0.6s var(--ease-out);
+}
+.dvx-invite::after { content: ''; display: inline-block; width: 38px; height: 1.5px; background: currentColor; vertical-align: middle; margin-left: 12px; }
+.scene-3 .dvx-invite { opacity: 1; }
+.on-call .dvx-invite, .after .dvx-invite, .failed .dvx-invite { opacity: 0; }
+
+/* ── the paper band: the three promises ── */
+.dvx-band {
+  position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: var(--band);
+  display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); padding: 0 var(--pad) env(safe-area-inset-bottom);
+  background: var(--ground); box-shadow: inset 0 1px 0 var(--line); color: var(--ink-soft);
+  font-size: 14px; font-weight: 500; white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+  opacity: 0; transition: opacity 0.6s var(--ease-out), background 0.6s var(--ease-out), color 0.6s var(--ease-out);
+}
+.dvx-band::-webkit-scrollbar { display: none; }
+.dvx-band span { display: inline-flex; align-items: center; gap: 8px; }
+.dvx-band .anticon { color: var(--brand-accent, #4C2E76); }
+.flooded .dvx-band { background: transparent; }
+.flooded .dvx-band .anticon { color: #FAF7F2; }
+.scene-3 .dvx-band { opacity: 1; }
+
+/* ── tablet ── */
+@media (max-width: 1100px) {
+  .dvx-w-over { height: min(74%, 720px); right: -12vw; }
+  .dvx-w-happy { height: min(70%, 700px); right: -10vw; }
+  .dvx-w-coffee { height: min(400px, 40%); right: max(3vw, 24px); }
+}
+
+/* ── phone ── */
+@media (max-width: 760px) {
+  .dvx-hero { min-height: 720px; --pad: 20px; }
+  .dvx-copy { top: calc(var(--hdr) + 28px); }
+  .dvx-pressure { font-size: clamp(28px, 8.4vw, 38px); }
+  .dvx-h1 { font-size: clamp(38px, 11vw, 52px); line-height: 1; }
+  .dvx-l2 { padding-left: 0; }
+  .dvx-stack { margin-top: 16px; max-width: none; }
+  .dvx-sub { font-size: 15.5px; max-width: 34ch; }
+  .dvx-hero .dvx-btn { min-height: 46px; padding: 0 18px; font-size: 14px; }
+  .dvx-w-over { height: 52%; right: -26vw; }
+  .dvx-w-happy { height: 46%; right: -22vw; }
+  .dvx-w-coffee { height: min(260px, 32%); right: -24px; }
+  .dvx-band { font-size: 12.5px; flex-wrap: wrap; align-content: center; row-gap: 6px; column-gap: 16px; overflow: visible; }
+  .dvx-status { font-size: 22px; }
+  .dvx-invite { font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .dvx-hero { min-height: 680px; }
+  .dvx-h1 { font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dvx-hero *, .dvx-hero *::before, .dvx-hero *::after { transition-duration: 0.01ms !important; animation: none !important; }
+  .dvx-woman { transform: none !important; }
+}

@@ -188,7 +188,8 @@
       "about": "About",
       "bookDemo": "Book a demo",
       "tryVoiceDemo": "Try the voice demo",
-      "language": "Change language"
+      "language": "Change language",
+      "menu": "Menu"
     },
     "hero": {
       "headline": "Every customer gets an answer.",
@@ -198,7 +199,28 @@
       "liveLabel": "Live calls, right now",
       "checkAvailable": "Always available",
       "checkMultilingual": "Multilingual",
-      "checkIntegrates": "Works with your systems"
+      "checkIntegrates": "Works with your systems",
+      "pressure": "Some days, the phone never stops ringing.",
+      "pickup": "Go ahead. Pick up.",
+      "pickupAria": "Pick up the phone and talk to Dattivox",
+      "after1": "That was one less call for your team.",
+      "after2": "Now imagine every day being like this.",
+      "discover": "Bring this calm to your business",
+      "again": "Call again",
+      "retry": "Try again",
+      "end": "End call",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "liveNote": "Live demo · uses your microphone",
+      "states": {
+        "requesting-mic": "Allow your microphone to talk",
+        "connecting": "Connecting…",
+        "listening": "Listening",
+        "speaking": "Dattivox is speaking",
+        "ended": "Call ended",
+        "error": "We couldn't connect the call. Please try again.",
+        "mic-denied": "Microphone access is blocked. Allow it in your browser, then pick up again."
+      }
     },
     "integrations": {
       "label": "Integrates directly with the systems you already run —",

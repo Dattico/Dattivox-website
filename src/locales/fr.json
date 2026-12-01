@@ -188,7 +188,8 @@
       "about": "À propos",
       "bookDemo": "Réserver une démo",
       "tryVoiceDemo": "Essayer la démo vocale",
-      "language": "Changer de langue"
+      "language": "Changer de langue",
+      "menu": "Menu"
     },
     "hero": {
       "headline": "Chaque client obtient une réponse.",
@@ -198,7 +199,28 @@
       "liveLabel": "Appels en cours",
       "checkAvailable": "Toujours disponible",
       "checkMultilingual": "Multilingue",
-      "checkIntegrates": "Compatible avec vos systèmes"
+      "checkIntegrates": "Compatible avec vos systèmes",
+      "pressure": "Certains jours, le téléphone ne s’arrête jamais.",
+      "pickup": "Allez-y. Décrochez.",
+      "pickupAria": "Décrochez et parlez à Dattivox",
+      "after1": "C'était un appel de moins pour votre équipe.",
+      "after2": "Imaginez maintenant chaque jour comme celui-ci.",
+      "discover": "Offrez ce calme à votre entreprise",
+      "again": "Rappeler",
+      "retry": "Réessayer",
+      "end": "Raccrocher",
+      "mute": "Couper le micro",
+      "unmute": "Réactiver le micro",
+      "liveNote": "Démo en direct · utilise votre micro",
+      "states": {
+        "requesting-mic": "Autorisez votre micro pour parler",
+        "connecting": "Connexion…",
+        "listening": "À l’écoute",
+        "speaking": "Dattivox parle",
+        "ended": "Appel terminé",
+        "error": "L'appel n'a pas pu être établi. Réessayez.",
+        "mic-denied": "Le micro est bloqué. Autorisez-le dans votre navigateur, puis décrochez à nouveau."
+      }
     },
     "integrations": {
       "label": "S'intègre directement aux systèmes que vous utilisez déjà —",

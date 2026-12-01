@@ -22,7 +22,14 @@ body {
 /* Clash Display font - fallback to system fonts if not available */
 @font-face {
   font-family: 'Clash Display';
-  src: local('Clash Display'), local('ClashDisplay');
+  src: local('Clash Display Semibold'), local('ClashDisplay-Semibold'), url('/fonts/ClashDisplay-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: local('Clash Display Bold'), local('ClashDisplay-Bold'), url('/fonts/ClashDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
   font-display: swap;
 }
 

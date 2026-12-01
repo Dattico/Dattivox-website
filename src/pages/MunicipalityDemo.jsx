@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button, Form, Input, Dropdown, message, Card, Collapse, Divider } from 'antd';
-import { ArrowRightOutlined, PhoneOutlined, CheckCircleFilled, GlobalOutlined, FileTextOutlined, BookOutlined, CloseOutlined, BankOutlined, TranslationOutlined, DatabaseOutlined, UserOutlined, MedicineBoxOutlined, HomeOutlined, SafetyCertificateOutlined, CarOutlined, AuditOutlined, CalendarOutlined, SettingOutlined, ApiOutlined, ThunderboltOutlined, SmileOutlined } from '@ant-design/icons';
+import { PhoneOutlined, CheckCircleFilled, GlobalOutlined, FileTextOutlined, BookOutlined, CloseOutlined, BankOutlined, TranslationOutlined, DatabaseOutlined, UserOutlined, MedicineBoxOutlined, HomeOutlined, SafetyCertificateOutlined, CarOutlined, AuditOutlined, CalendarOutlined, SettingOutlined, ApiOutlined, ThunderboltOutlined, SmileOutlined, MenuOutlined } from '@ant-design/icons';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { generateClient } from 'aws-amplify/data';
-import OctoplanDemo from '../../Demo/OctoplanDemo';
+import CinematicHero from '../components/hero/CinematicHero';
 import { useTranslation } from '../hooks/useTranslation';
 import { useTeam } from '../hooks/useTeam';
 import receptionistWelcomePhoto from '../assets/photos/receptionist-handoff.webp';
@@ -107,26 +107,7 @@ const useCountUp = (end, duration = 2000, inView = false, decimals = 0) => {
   return value;
 };
 
-// ── Waveform (subdued, used only while the inline voice demo is active) ──
-
-const Waveform = ({ active }) => (
-  <div className={`md-waveform ${active ? 'md-waveform--active' : ''}`}>
-    {active && <div className="md-waveform-glow" />}
-    {Array.from({ length: 36 }).map((_, i) => (
-      <motion.div
-        key={i}
-        className="md-waveform-bar"
-        animate={active
-          ? { scaleY: [0.15, 0.35 + Math.random() * 0.6, 0.15], opacity: [0.3, 0.6 + Math.random() * 0.3, 0.3] }
-          : { scaleY: [0.2, 0.5 + Math.random() * 0.3, 0.2] }
-        }
-        transition={{ duration: active ? 0.7 + Math.random() * 0.8 : 2 + Math.random() * 1.5, repeat: Infinity, ease: 'easeInOut', delay: active ? Math.abs(i - 18) * 0.03 : i * 0.05 }}
-      />
-    ))}
-  </div>
-);
-
-// ── Section 1: Live calls panel (hero) ──
+// ── Live calls panel (band right after the hero) ──
 // A continuous feed: each caller is answered, resolved (or transferred), then
 // scrolls off as a new caller arrives — never the same four names forever.
 const CALL_POOL = [
@@ -553,24 +534,26 @@ const Section = ({ children, className = '', id }) => {
 const MunicipalityDemo = () => {
   const heroRef = useRef(null);
   const heroInView = useInView(heroRef, { once: true });
-  const octoplanDemoRef = useRef(null);
-  const [showDemo, setShowDemo] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [form] = Form.useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { t, language, setLanguage } = useTranslation();
   const { team, status: teamStatus } = useTeam();
   const [infoDrawerOpen, setInfoDrawerOpen] = useState(false);
 
-  const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-
-  const launchDemo = () => {
-    setShowDemo(true);
+  const scrollToSection = (id) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const stopDemo = () => {
-    octoplanDemoRef.current?.stopDiscussion();
-    setShowDemo(false);
-  };
+  // Mobile menu: Escape closes it and returns focus to the burger.
+  const burgerRef = useRef(null);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') { setMenuOpen(false); burgerRef.current?.focus(); } };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const handleContactSubmit = async (values) => {
     setIsSubmitting(true);
@@ -603,12 +586,13 @@ const MunicipalityDemo = () => {
           <div className="header-logo">
             <img src="/Dattivox - logo.svg" alt="Dattivox" className="header-logo-img" />
           </div>
-          <nav className="brand-nav">
+          <nav id="brand-nav" className={`brand-nav ${menuOpen ? 'brand-nav--open' : ''}`}>
             <button className="brand-nav-link" onClick={() => scrollToSection('journey')}>{t('brand.nav.product')}</button>
             <button className="brand-nav-link" onClick={() => scrollToSection('industries')}>{t('brand.nav.industries')}</button>
             <button className="brand-nav-link" onClick={() => scrollToSection('journey-proof')}>{t('brand.nav.customers')}</button>
-            <a className="brand-nav-link" href="#">{t('brand.nav.resources')}</a>
+            <a className="brand-nav-link" href="#" onClick={() => setMenuOpen(false)}>{t('brand.nav.resources')}</a>
             <button className="brand-nav-link" onClick={() => scrollToSection('about')}>{t('brand.nav.about')}</button>
+            <button className="brand-nav-link brand-nav-link--menu-only" onClick={() => scrollToSection('contact-section')}>{t('brand.nav.bookDemo')}</button>
           </nav>
           <div className="header-actions">
             <button className="brand-cta-header" onClick={() => scrollToSection('contact-section')}>
@@ -630,60 +614,41 @@ const MunicipalityDemo = () => {
                 <GlobalOutlined />
               </button>
             </Dropdown>
+            <button
+              ref={burgerRef}
+              className="brand-burger"
+              aria-label={t('brand.nav.menu')}
+              aria-expanded={menuOpen}
+              aria-controls="brand-nav"
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              {menuOpen ? <CloseOutlined /> : <MenuOutlined />}
+            </button>
           </div>
         </div>
       </header>
 
-      {/* ── 1. Reassurance (hero) ── */}
-      <section className={`brand-hero ${showDemo ? 'brand-hero--active' : ''}`} ref={heroRef}>
-        <Waveform active={showDemo} />
-        <div className="brand-hero-inner">
-          <div className="brand-hero-left">
-            {showDemo && (
-              <motion.div className="md-listening-pill" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
-                <span className="md-listening-dot" /> {t('municipality.listening')}
-              </motion.div>
-            )}
-            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              {t('brand.hero.headline')}
-            </motion.h1>
-            <motion.p className="brand-hero-sub" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}>
-              {t('brand.hero.subhead')}
-            </motion.p>
-            <motion.div className="brand-hero-ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
-              <button className="brand-cta-primary" onClick={launchDemo}><PhoneOutlined /> {t('brand.hero.ctaCall')}</button>
-              <button className="brand-cta-secondary" onClick={() => scrollToSection('journey')}>
-                {t('brand.hero.ctaHow')} <ArrowRightOutlined />
-              </button>
-            </motion.div>
-            <div className="brand-hero-checks">
-              <span><CheckCircleFilled /> {t('brand.hero.checkAvailable')}</span>
-              <span><CheckCircleFilled /> {t('brand.hero.checkMultilingual')}</span>
-              <span><CheckCircleFilled /> {t('brand.hero.checkIntegrates')}</span>
-            </div>
+      {/* ── 1. Reassurance (hero): grey film → the purple curve → pick up the red phone ── */}
+      <CinematicHero
+        t={t}
+        language={language}
+        onContact={() => scrollToSection('contact-section')}
+      />
+
+      {/* ── Proof band (was the hero's right column): her quote + live calls ── */}
+      <section className="brand-hero-proof" ref={heroRef}>
+        <div className="md-container brand-hero-proof-inner">
+          <div className="brand-hero-photo-wrap">
+            <img src={receptionistTestimonialPhoto} alt="" className="brand-hero-photo" aria-hidden="true" />
+            <blockquote className="brand-hero-quote">
+              <p>{t('brand.proof.quote')}</p>
+            </blockquote>
           </div>
-          <div className="brand-hero-right">
-            <div className="brand-hero-photo-wrap">
-              <img src={receptionistTestimonialPhoto} alt="" className="brand-hero-photo" aria-hidden="true" />
-              <blockquote className="brand-hero-quote">
-                <p>{t('brand.proof.quote')}</p>
-              </blockquote>
-            </div>
-            <div className="brand-hero-panel-wrap">
-              <LiveCallsPanel inView={heroInView} t={t} />
-            </div>
+          <div className="brand-hero-panel-wrap">
+            <LiveCallsPanel inView={heroInView} t={t} />
           </div>
         </div>
       </section>
-
-      {showDemo && (
-        <div className="demo-modal-overlay" onClick={stopDemo}>
-          <div className="demo-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="demo-modal-close" onClick={stopDemo}>×</button>
-            <OctoplanDemo ref={octoplanDemoRef} language={language} />
-          </div>
-        </div>
-      )}
 
       {/* ── Integrations strip ── */}
       <div className="brand-integrations-strip">

@@ -1,0 +1,188 @@
+<title>Dattivox Brochure Video</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a creative brief, but about a feeling
+   IDEA a film storyboard that goes from loud to quiet; the frames themselves calm down left to right
+   PICTURE the brochure cover with the poster frame, then eight illustrated frames: a desk that empties of noise
+   COLOUR ground lilac-grey #E9E7EF, ink navy #0F1336, violet #5B3FA8, lilac #C9B8F2, one warm alarm red for the noisy half
+   TYPE Montserrat 800 display + Montserrat text
+   LAYOUT title and idea beside the brochure mock; strip full width; settings; script; tone rules; decisions */
+:root{color-scheme:light dark;--bg:light-dark(#E9E7EF,#0b0e27);--card:light-dark(#ffffff,#161a42);--ink:light-dark(#0F1336,#eceaf6);--meta:light-dark(#55597a,#a8a6c4);--vio:light-dark(#5B3FA8,#b49cf5);--line:light-dark(#d6d2e3,#2a2f63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.tight{padding-top:0}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+h3{font-size:17px;margin:0 0 4px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:60ch}
+.muted{color:var(--meta)}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:22px 0}
+.three div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.three b{display:block;font-size:22px;font-weight:800;color:var(--vio);line-height:1.15;margin-bottom:4px}
+.three span{font-size:14px;color:var(--meta)}
+.bro{background:#E9E7EF;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(15,19,54,.18);border:1px solid #d6d2e3;color:#0F1336}
+.bro-top,.bro-bar{display:flex;align-items:center;gap:12px;background:#0F1336;color:#fff;padding:10px 14px;font-size:13px}
+.bro-top .nm{flex:1;color:#C9B8F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:17px}
+.pill{border:1px solid rgba(201,184,242,.5);border-radius:8px;padding:3px 9px;font-size:12px}
+.bro-page{padding:22px 22px 18px;background:#fff;margin:14px;border-radius:10px}
+.bro-page .ey{font-size:13px;color:#5B3FA8;font-weight:600}
+.bro-page h4{margin:4px 0 14px;font-size:24px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.player{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#f4f1ea}
+.player svg,.sc svg{position:absolute;inset:0;width:100%;height:100%}
+.play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:#5B3FA8;display:grid;place-items:center;box-shadow:0 6px 24px rgba(15,19,54,.35);border:0;cursor:pointer}
+.play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-weight:700;font-size:15px}
+.cap span{background:rgba(15,19,54,.78);padding:3px 9px;border-radius:5px}
+.dur{position:absolute;right:10px;top:10px;background:rgba(15,19,54,.8);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.bro-note{font-size:13px;color:#55597a;margin-top:10px}
+.bro-bar{justify-content:space-between}
+.reply{background:#5B3FA8;border-radius:9px;padding:7px 14px;font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:1000px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.strip{grid-template-columns:minmax(0,1fr)}}
+.fr{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sc{aspect-ratio:16/9;position:relative;overflow:hidden}
+.tc{position:absolute;left:8px;top:8px;font-size:12px;font-weight:700;background:rgba(15,19,54,.75);color:#fff;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.fr .body{padding:12px 14px 14px}
+.fr .body p{font-size:14px;margin:0 0 6px}
+.say{font-weight:700}
+.meter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--meta);margin-top:6px}
+.meter i{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--meta) 18%,transparent);position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box ul{margin:6px 0 0;padding-left:18px}.box li{margin-bottom:6px}
+.no li::marker{color:#c0392b}
+.set .sc{border-radius:10px;margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--meta);font-weight:600}
+td.t{white-space:nowrap;font-weight:700;color:var(--vio)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--meta);font-weight:600;flex:none}}
+</style>
+
+<section class="band"><div class="in top">
+  <div>
+    <h1>Quiet. A 60-second film about the calm after the phone stops ringing.</h1>
+    <p class="lead">We don't show software. We show a front desk on a Monday morning: phones ringing over each other, a queue at the counter, a call-back list growing. Then the noise drains away. The same desk, the same person, now looking at the patient in front of them. Somewhere else, a caller hangs up smiling. Dattivox is only named in the last frame.</p>
+    <div class="three">
+      <div><b>Fewer calls</b><span>the phone stops interrupting the person at the desk</span></div>
+      <div><b>Shorter lines</b><span>no queue on the phone, no queue at the counter</span></div>
+      <div><b>Happier customers</b><span>every caller helped, even after hours</span></div>
+    </div>
+    <h3>The rule for every frame</h3>
+    <p class="muted">If a frame shows a screen, a robot, a waveform or the word AI, it's cut. The prospect should recognise their own desk in the first five seconds, and feel the relief by thirty.</p>
+  </div>
+  <div>
+    <div class="bro" aria-label="Mock-up: the brochure as the prospect opens it">
+      <div class="bro-top"><span class="logo">dattivox</span><span class="nm">Tandartspraktijk De Linde</span><span class="pill">PDF</span></div>
+      <div class="bro-page">
+        <div class="ey">For Tandartspraktijk De Linde</div>
+        <h4>Imagine your desk on a quiet Monday.</h4>
+        <div class="player"><svg id="poster" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><span class="dur">1:00</span><button class="play" type="button" aria-label="Play (mock-up)"></button><div class="cap"><span>Monday, 9:00.</span></div></div>
+        <div class="bro-note">On the cover, under the title. Poster plus play, no autoplay. Captions on, because most people watch with the sound off. When it ends: "Book a short call". In the PDF, the poster prints with a short link.</div>
+      </div>
+      <div class="bro-bar"><span>Questions? Ask Lotte.</span><span class="reply">Reply</span></div>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:8px">Sample customer and sales rep names.</p>
+  </div>
+</div></section>
+
+<section class="band tight"><div class="in">
+  <h2>From loud to quiet, in eight frames</h2>
+  <p class="muted">Flat, warm 2D illustration, like a children's book for grown-ups. The bar under each frame is the noise level: the film is built on it falling.</p>
+  <div class="strip" id="strip"></div>
+</div></section>
+
+<section class="band tight"><div class="in">
+  <h2>One film, four desks</h2>
+  <p class="muted">The brochure already has four sector editions. The whole film is set at the prospect's kind of desk, with the same beats and the same timing. Captions in EN, FR and NL, the brochure's three languages.</p>
+  <div class="cols" id="sets"></div>
+</div></section>
+
+<section class="band tight"><div class="in">
+  <h2>Script</h2>
+  <p class="muted">Almost no voice. Music and sound carry it: ringing, overlapping, then fading into a quiet room. On screen there are five short lines, and nothing more.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Picture</th><th>Sound</th><th>On screen</th></tr></thead><tbody id="script"></tbody></table></div>
+</div></section>
+
+<section class="band tight"><div class="in cols">
+  <div class="box"><h3>Show</h3><ul>
+    <li>People: the receptionist, the patient at the desk, the caller at home.</li>
+    <li>Desk phone lights going dark one by one.</li>
+    <li>The queue getting shorter. The call-back notes disappearing.</li>
+    <li>Someone leaving on time.</li>
+    <li>A caller who got their answer, smiling.</li>
+  </ul></div>
+  <div class="box no"><h3>Never show</h3><ul>
+    <li>Screens, dashboards, chat bubbles, waveforms.</li>
+    <li>Robots, glowing brains, the word AI.</li>
+    <li>Features, integrations, prices.</li>
+    <li>Fewer staff. The calm is for the team, not instead of it.</li>
+    <li>Customer names or statistics.</li>
+  </ul></div>
+  <div class="box"><h3>Decide</h3><ul>
+    <li>Voice: none (recommended), or one line at the end.</li>
+    <li>Style: illustration (recommended, four desks in one style) or filmed footage.</li>
+    <li>Tagline: "Peace and quiet on the line." or "Less ringing. More helping."</li>
+    <li>A 20-second cut for LinkedIn and e-mail signatures.</li>
+  </ul></div>
+</div></section>
+
+<script>
+{
+const C={wall:'#f4f1ea',desk:'#c9b8f2',deskD:'#a891e0',ink:'#0F1336',skin:'#e8b996',vio:'#5B3FA8',red:'#e5484d',lil:'#C9B8F2',night:'#1a1f4a'};
+const person=(x,y,s,shirt,face=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 40v-14a16 16 0 0 1 32 0v14z" fill="${shirt}"/><circle cy="-4" r="11" fill="${C.skin}"/>${face==1?`<path d="M-4 -1q4 4 8 0" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`:face==-1?`<path d="M-4 1q4-3 8 0" stroke="${C.ink}" stroke-width="1.4" fill="none"/>`:''}</g>`;
+const phone=(x,y,lit)=>`<g transform="translate(${x} ${y})"><rect width="44" height="22" rx="4" fill="${C.ink}"/>${[0,1,2,3].map(i=>`<circle cx="${8+i*9.5}" cy="11" r="3" fill="${i<lit?C.red:'#4a4f7a'}"/>`).join('')}</g>`;
+const rings=(x,y,n)=>Array.from({length:n},(_,i)=>`<path d="M${x+6+i*6} ${y-6}a${8+i*5} ${8+i*5} 0 0 1 0 ${16+i*10}" stroke="${C.red}" stroke-width="2" fill="none" opacity="${1-i*.25}" transform="translate(0 ${-i*5})"/>`).join('');
+const notes=n=>Array.from({length:n},(_,i)=>`<rect x="${238+(i%3)*16}" y="${40+Math.floor(i/3)*14}" width="13" height="11" fill="#ffd86b" transform="rotate(${(i*37)%20-10} ${244+(i%3)*16} ${46+Math.floor(i/3)*14})"/>`).join('');
+const queue=n=>Array.from({length:n},(_,i)=>person(30+i*20,128-i*2,.7,['#7aa6d6','#e08a6a','#8fc19a','#d6a96f','#9b8ad6'][i%5],-1)).join('');
+const scene=o=>{const bg=o.night?C.night:C.wall;return `<rect width="320" height="180" fill="${bg}"/>
+${o.night?`<circle cx="270" cy="34" r="12" fill="${C.lil}"/>`:`<rect x="210" y="24" width="90" height="56" rx="4" fill="#dfe9f5"/><path d="M255 24v56M210 52h90" stroke="${bg}" stroke-width="3"/>`}
+${o.notes?notes(o.notes):''}${o.queue?queue(o.queue):''}
+${o.staff?person(170,104,1,C.vio,o.mood):''}${o.visitor?person(122,116,.95,'#e08a6a',o.mood):''}
+<rect x="90" y="132" width="200" height="48" fill="${o.night?'#2a2f63':C.desk}"/><rect x="90" y="132" width="200" height="6" fill="${o.night?'#3a4078':C.deskD}"/>
+${phone(200,112,o.lit||0)}${o.ring?rings(244,123,o.ring):''}
+${o.caller?`<g><rect x="16" y="18" width="78" height="60" rx="10" fill="#fff"/>${person(55,46,.8,'#8fc19a',1)}<rect x="62" y="34" width="5" height="12" rx="2" fill="${C.ink}"/></g>`:''}
+${o.door?`<rect x="20" y="40" width="44" height="92" fill="#e3dccd"/>${person(42,96,.9,C.vio,1)}`:''}
+${o.glow?`<circle cx="222" cy="123" r="16" fill="${C.lil}" opacity=".35"/>`:''}`;};
+document.getElementById('poster').innerHTML=scene({staff:1,visitor:1,lit:4,ring:3,queue:3,notes:6,mood:-1});
+const frames=[
+ {t:'0:00',o:{staff:1,visitor:1,lit:4,ring:3,queue:4,notes:7,mood:-1},say:'Monday, 9:00.',n:'Every line on the desk phone is lit. A queue at the counter. Notes everywhere.',lv:100},
+ {t:'0:08',o:{staff:1,visitor:1,lit:3,ring:3,queue:4,notes:8,mood:-1},say:'',n:'Close-up: the receptionist half-listening to the patient in front of her, eyes on the ringing phone. Another note: "call back".',lv:95},
+ {t:'0:15',o:{caller:1,lit:3,ring:2,notes:8,mood:-1},say:'Somewhere, someone is still waiting.',n:'Cut to a caller at home, phone to ear, ring after ring. They give up.',lv:85},
+ {t:'0:22',o:{staff:1,visitor:1,lit:2,ring:1,queue:2,notes:4,mood:0},say:'',n:'The turn. The sound starts to drain. One by one the lights go dark. A soft violet glow on the phone.',lv:55},
+ {t:'0:30',o:{staff:1,visitor:1,lit:0,queue:1,notes:1,mood:1},say:'Fewer calls.',n:'Silence. She turns to the patient and actually talks. They laugh.',lv:20},
+ {t:'0:37',o:{caller:1,lit:0,glow:1,mood:1},say:'Every caller helped.',n:'The same caller as before, now with an answer and a booked time. They hang up smiling.',lv:15},
+ {t:'0:44',o:{door:1,lit:0,mood:1},say:'Shorter lines.',n:'No queue, no notes. 17:00, she puts on her coat and leaves on time.',lv:8},
+ {t:'0:51',o:{night:1,lit:0,glow:1},say:'Peace and quiet on the line. Dattivox.',n:'Night, empty office. A call comes in, the phone glows softly, and the room stays calm. Logo. "Book a short call".',lv:3}
+];
+document.getElementById('strip').innerHTML=frames.map(f=>`<div class="fr"><div class="sc"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${scene(f.o)}</svg><span class="tc">${f.t}</span></div><div class="body">${f.say?`<p class="say">“${f.say}”</p>`:'<p class="say muted">No text</p>'}<p class="muted">${f.n}</p><div class="meter">Noise<i style="--w:${f.lv}%;--c:${f.lv>50?C.red:C.vio}"></i></div></div></div>`).join('');
+const sets=[
+ ['Clinic','A dental reception. The patient at the desk has a toothache; the phone wants appointments moved.',{staff:1,visitor:1,lit:3,ring:2,queue:2,mood:-1}],
+ ['Hotel','A front desk at check-in time. Guests with suitcases; the phone wants directions and late arrivals.',{staff:1,visitor:1,lit:2,ring:2,queue:3,mood:-1}],
+ ['Commune','A town hall counter. Citizens with ticket numbers; the phone asks about ID cards and waste collection.',{staff:1,visitor:1,lit:4,ring:3,queue:4,mood:-1}],
+ ['General','A help desk at lunch. Half the team is out; the phone asks where an order is.',{staff:1,lit:3,ring:3,notes:6,mood:-1}]
+];
+document.getElementById('sets').innerHTML=sets.map(([h,p,o])=>`<div class="box set"><div class="sc"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${scene(o)}</svg></div><h3>${h}</h3><p class="muted" style="margin:0">${p}</p></div>`).join('');
+const script=[
+ ['0:00–0:15','The noisy desk. Lit lines, queue, notes, a distracted receptionist.','Phones ringing over each other, chatter, a printer. Getting louder.','"Monday, 9:00."'],
+ ['0:15–0:22','The caller at home, waiting, giving up.','One phone ringing out, far away.','"Somewhere, someone is still waiting."'],
+ ['0:22–0:30','Lights go dark one by one. A soft glow on the phone.','The noise drains away, like a door closing.',''],
+ ['0:30–0:44','Receptionist and patient talking. The caller smiling as they hang up.','A quiet room. A warm piano line comes in.','"Fewer calls." "Every caller helped."'],
+ ['0:44–0:51','Empty counter, no notes. She leaves on time.','A door, footsteps, the piano.','"Shorter lines."'],
+ ['0:51–1:00','Night. A call comes in, the phone glows, the room stays calm. Logo, then the booking button.','One soft chime, then silence.','"Peace and quiet on the line. Dattivox."']
+];
+document.getElementById('script').innerHTML=script.map(r=>`<tr><td class="t" data-l="Time">${r[0]}</td><td data-l="Picture">${r[1]}</td><td data-l="Sound">${r[2]}</td><td data-l="On screen">${r[3]||'<span class="muted">none</span>'}</td></tr>`).join('');
+}
+</script>

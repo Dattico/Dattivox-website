@@ -3,6 +3,32 @@
 ## [Unreleased]
 
 ### Changed
+- Hero: removed the "Call Dattivox" and "See how it works" buttons; the red phone itself is now the call button, rests closer under the subhead and pulses a soft halo while waiting (`src/components/hero/CinematicHero.{jsx,css}`).
+- Hero: redrew the placeholder handset as a classic receiver (slim handle, perforated ear/mouthpiece, satin finish); the coil now leaves from the mouthpiece (`src/components/hero/telephone.js`).
+- Preload the Clash Display headline font for a faster first paint (`index.html`).
+
+### Added
+- New homepage hero (Concept A, `src/components/hero/CinematicHero.jsx`/`.css`, `telephone.js`). It opens on a grey "old film": she's overwhelmed and the red phone rings. Then "Every customer gets an answer." lands and the brand's purple curve sweeps in to show her calm with a coffee. Picking up the red phone (or "Call Dattivox") starts the **real** voice demo in the hero, and the hero turns fully purple during the call. Hanging up shows "That was one less call for your team." The story plays once, any click, key or scroll skips it, and reduced-motion visitors land straight on the final state.
+- `src/hooks/useVoiceDemo.js`: the live demo (mic → 16 kHz PCM → `wss://…/demo?lang=`) taken from `Demo/OctoplanDemo.jsx`, with real call states, mic-denied and connection-error messages, mute, a call timer, audio levels for the waveform, and cleanup when leaving the page. The URL can be overridden with `VITE_DEMO_WS_URL`.
+- Mobile burger menu (≤960px), which also holds "Book a demo" on small phones. Escape closes it.
+- Hero copy keys `brand.hero.*` (pressure, pickup, call states, after-call, mute/end) and `brand.nav.menu` in en/fr/nl. The FR/NL lines need a native-speaker check.
+- Self-hosted Clash Display Semibold/Bold (`public/fonts/`, from `TYPOS/`) so every visitor sees the headline font, not only machines that have it installed (`src/App.css`).
+- Hero photos in `public/hero/` (from `public/video asset/brochure-film/assets/`).
+
+### Changed
+- The former hero right column (testimonial photo, quote, live-calls panel) now sits in its own band right after the hero. No content was removed.
+- Mobile pass (`MunicipalityDemo.css`):
+  - smaller header on phones;
+  - journey step labels become a readable two-column list at ≤900px, where they used to overlap;
+  - the flow diagram scales to fit;
+  - the wide story photo no longer leaves a blank area;
+  - the closing call-to-action stacks.
+  - No horizontal scrolling at 360, 390, 834 or 1440px.
+
+### Removed
+- The voice demo popup and the decorative waveform from the homepage (`MunicipalityDemo.jsx`). `Demo/OctoplanDemo.jsx` itself is untouched.
+
+### Changed
 - Pricing page is now unlisted, reachable only by direct link: removed the "Pricing" header nav link (`MunicipalityDemo.jsx`, `brand.nav.pricing` in en/fr/nl), removed `/pricing` from `public/sitemap.xml`, and added `<meta name="robots" content="noindex, nofollow">` to `public/pricing/index.html`.
 - Pricing page now shows the price of each extra-minute bundle (20 min €2,00 … 1 000 min €100,00, €0,10/min), copied exactly from the bundles section of `src/utils/pricing.html`; dropped the "bundle prices are included in your quote" line.
 
