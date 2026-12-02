@@ -14,13 +14,11 @@ import './DattivoxLanding.css';
 import './MunicipalityDemo.css';
 
 const { TextArea } = Input;
-// NOTE: TEST_PHONE_NUMBER stays the single source of truth for every tel: link on this page
-// (header, hero, closing section). The brief's closing section names "02 393 07 39" as display
-// text — if VITE_TEST_PHONE differs from that number in a given environment, the tel: link still
-// points at TEST_PHONE_NUMBER so the number that's dialled always matches the number configured
-// for this deployment, while the visible digits below follow the brief.
-const TEST_PHONE_NUMBER = import.meta.env.VITE_TEST_PHONE || '+32 2 620 61 49';
-const DISPLAY_PHONE = '02 393 07 39';
+// The number visitors call to try Dattivox. VITE_TEST_PHONE can override it per environment;
+// the visible digits and the tel: link always come from the same value.
+const TEST_PHONE_NUMBER = import.meta.env.VITE_TEST_PHONE || '+32 466 90 80 69';
+const DISPLAY_PHONE = TEST_PHONE_NUMBER;
+const TEL_HREF = `tel:${TEST_PHONE_NUMBER.replace(/[^+\d]/g, '')}`;
 const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'hello@dattico.com';
 
 // ── Mock data (proof / municipality case study) ──
@@ -911,7 +909,7 @@ const MunicipalityDemo = () => {
           <div className="md-container brand-closing-inner">
             <h2 className="brand-title brand-title--light">{t('brand.experience.title')}</h2>
             <div className="brand-closing-actions">
-              <a href={`tel:${TEST_PHONE_NUMBER}`} className="brand-cta-primary brand-cta-primary--light">
+              <a href={TEL_HREF} className="brand-cta-primary brand-cta-primary--light">
                 <PhoneOutlined /> {t('brand.experience.callLabel')} {DISPLAY_PHONE}
               </a>
               <span className="brand-closing-or">{t('brand.experience.or')}</span>

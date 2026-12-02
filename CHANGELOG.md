@@ -6,6 +6,8 @@
 - Hero: removed the "Call Dattivox" and "See how it works" buttons; the red phone itself is now the call button, rests closer under the subhead and pulses a soft halo while waiting (`src/components/hero/CinematicHero.{jsx,css}`).
 - Hero: redrew the placeholder handset as a classic receiver (slim handle, perforated ear/mouthpiece, satin finish); the coil now leaves from the mouthpiece (`src/components/hero/telephone.js`).
 - Preload the Clash Display headline font for a faster first paint (`index.html`).
+- Demo phone number is now +32 466 90 80 69 (closing "Call" button and its `tel:` link, which previously showed a different number than it dialled) (`MunicipalityDemo.jsx`, `.env`).
+- Lighter telephone animation: the handset is drawn once as an image instead of a live SVG with blur filters, the idle bobbing is gone so the animation loop sleeps when the phone is still, the cable is only redrawn when it moves (with fewer points), the shadow no longer uses a blur filter, and the film grain stops once the grey film is gone. Main-thread work at rest dropped ~4× (`telephone.js`, `CinematicHero.css`).
 
 ### Added
 - New homepage hero (Concept A, `src/components/hero/CinematicHero.jsx`/`.css`, `telephone.js`). It opens on a grey "old film": she's overwhelmed and the red phone rings. Then "Every customer gets an answer." lands and the brand's purple curve sweeps in to show her calm with a coffee. Picking up the red phone (or "Call Dattivox") starts the **real** voice demo in the hero, and the hero turns fully purple during the call. Hanging up shows "That was one less call for your team." The story plays once, any click, key or scroll skips it, and reduced-motion visitors land straight on the final state.

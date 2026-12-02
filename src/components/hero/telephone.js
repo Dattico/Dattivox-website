@@ -28,7 +28,7 @@ export class Spring {
 // A classic desk-phone receiver: slim arched handle, earpiece left, mouthpiece right, satin red finish.
 const BODY = 'M44 204 C34 170 40 128 78 110 C96 102 112 98 128 94 C200 50 400 50 472 94 C488 98 504 102 522 110 C560 128 566 170 556 204 L444 204 C438 184 430 168 414 156 C360 116 240 116 186 156 C170 168 162 184 156 204 Z';
 export function handsetSVG(uid = 'h') {
-  return `<svg viewBox="0 0 600 260" aria-hidden="true" focusable="false"><defs>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="${uid}Body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0483C"/><stop offset=".35" stop-color="#D3171D"/><stop offset=".75" stop-color="#9C0C14"/><stop offset="1" stop-color="#6A060C"/></linearGradient>
 <linearGradient id="${uid}Side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
 <linearGradient id="${uid}Face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E0A12"/><stop offset="1" stop-color="#4A0309"/></linearGradient>
@@ -47,12 +47,15 @@ export function handsetSVG(uid = 'h') {
 <ellipse cx="100" cy="204" rx="56" ry="11" fill="none" stroke="#FF7A6E" stroke-opacity=".45" stroke-width="1.5"/><ellipse cx="500" cy="204" rx="56" ry="11" fill="none" stroke="#FF7A6E" stroke-opacity=".45" stroke-width="1.5"/>
 <g fill="#2A0105" opacity=".75"><circle cx="100.0" cy="205.0" r="2.3"/><circle cx="116.0" cy="205.0" r="2.3"/><circle cx="111.3" cy="207.4" r="2.3"/><circle cx="100.0" cy="208.4" r="2.3"/><circle cx="88.7" cy="207.4" r="2.3"/><circle cx="84.0" cy="205.0" r="2.3"/><circle cx="88.7" cy="202.6" r="2.3"/><circle cx="100.0" cy="201.6" r="2.3"/><circle cx="111.3" cy="202.6" r="2.3"/><circle cx="132.0" cy="205.0" r="2.3"/><circle cx="128.8" cy="208.0" r="2.3"/><circle cx="120.0" cy="210.3" r="2.3"/><circle cx="107.1" cy="211.6" r="2.3"/><circle cx="92.9" cy="211.6" r="2.3"/><circle cx="80.0" cy="210.3" r="2.3"/><circle cx="71.2" cy="208.0" r="2.3"/><circle cx="68.0" cy="205.0" r="2.3"/><circle cx="71.2" cy="202.0" r="2.3"/><circle cx="80.0" cy="199.7" r="2.3"/><circle cx="92.9" cy="198.4" r="2.3"/><circle cx="107.1" cy="198.4" r="2.3"/><circle cx="120.0" cy="199.7" r="2.3"/><circle cx="128.8" cy="202.0" r="2.3"/><circle cx="500.0" cy="205.0" r="2.3"/><circle cx="516.0" cy="205.0" r="2.3"/><circle cx="511.3" cy="207.4" r="2.3"/><circle cx="500.0" cy="208.4" r="2.3"/><circle cx="488.7" cy="207.4" r="2.3"/><circle cx="484.0" cy="205.0" r="2.3"/><circle cx="488.7" cy="202.6" r="2.3"/><circle cx="500.0" cy="201.6" r="2.3"/><circle cx="511.3" cy="202.6" r="2.3"/><circle cx="532.0" cy="205.0" r="2.3"/><circle cx="528.8" cy="208.0" r="2.3"/><circle cx="520.0" cy="210.3" r="2.3"/><circle cx="507.1" cy="211.6" r="2.3"/><circle cx="492.9" cy="211.6" r="2.3"/><circle cx="480.0" cy="210.3" r="2.3"/><circle cx="471.2" cy="208.0" r="2.3"/><circle cx="468.0" cy="205.0" r="2.3"/><circle cx="471.2" cy="202.0" r="2.3"/><circle cx="480.0" cy="199.7" r="2.3"/><circle cx="492.9" cy="198.4" r="2.3"/><circle cx="507.1" cy="198.4" r="2.3"/><circle cx="520.0" cy="199.7" r="2.3"/><circle cx="528.8" cy="202.0" r="2.3"/></g>
 </svg>`;
+  // Drawn once as an image: the browser rasterises it a single time and then only moves the bitmap,
+  // instead of re-running the blur filters on every animation frame.
+  return `<img src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}" alt="" draggable="false" decoding="async" />`;
 }
 
 // Coiled cable between a moving point and a fixed anchor (px).
 export function coilPath(ax, ay, bx, by, { coils = 26, radius = 9, sag = 120 } = {}) {
   const cx = (ax + bx) / 2, cy = Math.max(ay, by) + sag;
-  const n = coils * 10;
+  const n = coils * 6;
   let d = '';
   for (let i = 0; i <= n; i++) {
     const t = i / n;
@@ -125,8 +128,8 @@ export class Telephone {
       if (this.destroyed) { this.running = false; return; }
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       this.tick(dt, now);
-      const idle = this.mode === 'rest' && this.x.settled() && this.y.settled() && this.r.settled() && this.s.settled();
-      if (!this.visible || (idle && this.reduce)) { this.running = false; return; }
+      const idle = this.x.settled() && this.y.settled() && this.r.settled() && this.s.settled();
+      if (!this.visible || idle) { this.running = false; return; }
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
@@ -143,9 +146,7 @@ export class Telephone {
   }
   render(now) {
     const o = this.o, sz = o.size();
-    const floating = this.mode === 'rest' && !this.reduce;
-    const float = floating ? Math.sin(now / 1100) * 5 : 0;
-    const floatR = floating ? Math.sin(now / 1700) * 1.2 : 0;
+    const float = 0, floatR = 0; // no idle bob: a still phone lets the animation loop stop
     const x = this.x.value - sz.w / 2, y = this.y.value - sz.h / 2 + float;
     o.el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${(this.r.value + floatR).toFixed(2)}deg) scale(${this.s.value.toFixed(4)})`;
     if (o.shadow) {
@@ -164,8 +165,12 @@ export class Telephone {
       const px = this.x.value + lx * Math.cos(rad) - ly * Math.sin(rad);
       const py = this.y.value + float + lx * Math.sin(rad) + ly * Math.cos(rad);
       const a = o.cable.anchor();
-      const d = coilPath(px, py, a.x, a.y, o.cable);
-      o.cable.paths.forEach((p) => p.setAttribute('d', d));
+      const key = `${px.toFixed(1)},${py.toFixed(1)},${a.x.toFixed(0)},${a.y.toFixed(0)}`;
+      if (key !== this._cableKey) {
+        this._cableKey = key;
+        const d = coilPath(px, py, a.x, a.y, o.cable);
+        o.cable.paths.forEach((p) => p.setAttribute('d', d));
+      }
     }
     o.onFrame?.(this);
   }
