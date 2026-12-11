@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy, GDPR and EU AI Act · Dattivox</title>
+<meta name="description" content="How Dattivox protects caller data: EU-only hosting in Frankfurt and Stockholm, GDPR by design, no call recordings, and transparent, supervised AI under the EU AI Act." />
+<link rel="canonical" href="https://dattivox.com/privacy" />
+<link rel="icon" type="image/svg+xml" href="/Dattivox - logo.svg" />
+
+<!--
+  PUBLIC privacy / compliance page, linked from the homepage footer (/privacy).
+  Three languages in one file: <article lang="en|fr|nl">. Keep them in step.
+  The language follows the homepage choice (localStorage "dattivox-language"),
+  then ?lang=, then the browser language. Without JavaScript, English shows.
+  Source text: "Dattivox: GDPR and EU AI Act Compliance" (December 2026).
+  Layout follows option B ("Six promises") of the proposal compliance page.
+  Keep it in step with the Data Processing Agreement and the sub-processor list.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" />
+
+<style>
+  :root {
+    --ink: #14162E;
+    --body: #4A4E66;
+    --meta: #6B6F86;
+    --purple: #5B3FA8;
+    --violet: #7B5FD0;
+    --card: #F4F2F8;
+    --hi: #F4F0FB;
+    --tile: #0F1336;
+    --tile-stroke: #C9B8F2;
+    --line: #E4E0EE;
+    --green: #1A7F55;
+    --white: #ffffff;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    background: var(--white); color: var(--ink);
+    -webkit-font-smoothing: antialiased; line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: 'Clash Display', 'Montserrat', system-ui, sans-serif; font-weight: 600; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--purple); }
+  a:hover { color: var(--ink); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  /* Top bar */
+  .topbar { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .topbar img { height: 30px; display: block; }
+  .topbar-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .back { font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+  .langs { display: flex; gap: 2px; background: var(--card); border-radius: 8px; padding: 3px; }
+  .langs button {
+    font: inherit; font-size: 0.8rem; font-weight: 600; color: var(--meta);
+    min-width: 44px; height: 34px; border: 0; border-radius: 6px; background: transparent; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { background: var(--white); color: var(--purple); box-shadow: 0 1px 3px rgba(20, 22, 46, 0.12); }
+
+  /* Header */
+  .hero { display: flex; gap: 40px; align-items: flex-end; padding: 56px 0 28px; }
+  .hero > div { flex: 1; }
+  .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); }
+  h1 { margin: 10px 0 0; font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.06; }
+  h1 span { color: var(--violet); }
+  .hero p { margin: 0; width: 300px; font-size: 0.92rem; color: var(--meta); }
+  @media (max-width: 700px) { .hero { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 40px; } .hero p { width: auto; } }
+
+  /* Six promises */
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) { .promises { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) { .promises { grid-template-columns: 1fr; } }
+  .promise { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; background: var(--card); border-radius: var(--radius); }
+  .p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .p-icon { width: 40px; height: 40px; border-radius: 11px; background: var(--tile); display: grid; place-items: center; flex: none; }
+  .p-icon svg { width: 21px; height: 21px; fill: none; stroke: var(--tile-stroke); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .p-tag { font-size: 0.72rem; font-weight: 600; color: var(--meta); text-align: right; }
+  .promise h3 { margin: 0; font-size: 1.2rem; line-height: 1.15; }
+  .promise p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--body); }
+
+  /* Encryption by use case */
+  .block { padding-top: 48px; }
+  .block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .block-head span { font-size: 0.82rem; color: var(--meta); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.86rem; line-height: 1.45; }
+  th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+  table.enc { min-width: 640px; border-bottom: 1px solid var(--line); }
+  table.enc thead th { border-top: none; font-weight: 500; color: var(--meta); }
+  table.enc thead b { display: block; font-size: 0.98rem; color: var(--ink); }
+  table.enc thead .hi b { color: var(--purple); }
+  table.enc thead .hi { border-radius: 10px 10px 0 0; }
+  table.enc tbody th { font-weight: 600; width: 27%; }
+  .hi { background: var(--hi); }
+  .no { color: var(--meta); }
+  .lines { display: grid; grid-template-columns: 27% repeat(3, minmax(0, 1fr)); margin-top: 12px; font-size: 0.86rem; line-height: 1.45; }
+  .lines > div { padding: 0 12px; }
+  .lines b { display: block; }
+  .lines .sub { color: var(--meta); }
+  .lines .desc { color: var(--body); }
+  .req { color: var(--green); }
+  @media (max-width: 640px) { .lines { grid-template-columns: 1fr; gap: 12px; } .lines > div { padding: 0; } }
+
+  /* Details */
+  .details-intro { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .details-intro h2 { margin: 0 0 10px; font-size: 1.8rem; }
+  nav.toc { margin-top: 20px; background: var(--card); border-radius: var(--radius); padding: 18px 22px; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 0.92rem; }
+  @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+  nav.toc a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav.toc a:hover { color: var(--purple); text-decoration: underline; }
+
+  section { padding-top: 52px; scroll-margin-top: 16px; }
+  section h2 { font-size: 1.6rem; margin: 0 0 6px; }
+  section h3 { font-size: 1.15rem; color: var(--purple); margin: 28px 0 8px; }
+  .section-sub { color: var(--meta); font-weight: 500; margin: 0 0 18px; }
+  p { margin: 0 0 12px; }
+  ul { padding-left: 20px; margin: 0 0 12px; display: grid; gap: 6px; }
+  li::marker { color: var(--violet); }
+  strong { font-weight: 600; }
+  code { font-size: 0.85em; }
+
+  .shell { border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; margin: 8px 0 16px; }
+  .shell table { min-width: 560px; }
+  .shell thead th { border-top: none; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); background: var(--card); }
+  .shell tbody th { font-weight: 600; min-width: 170px; }
+
+  /* Data flow */
+  .flow { display: grid; gap: 8px; margin: 8px 0 16px; }
+  .flow-step { background: var(--card); border-radius: 12px; padding: 14px 18px; }
+  .label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); font-weight: 700; }
+  .flow-step p { margin: 4px 0 0; font-size: 0.9rem; color: var(--body); }
+  .flow-eu { border: 1.5px solid var(--tile-stroke); border-radius: var(--radius); padding: 14px; display: grid; gap: 8px; }
+  .flow-eu > .label { padding: 0 4px; }
+  .flow-eu .flow-step { background: var(--hi); }
+  .flow-arrow { text-align: center; color: var(--violet); font-weight: 700; line-height: 1; }
+  .flow-arrow span { display: block; font-size: 0.8rem; color: var(--meta); font-weight: 500; margin-top: 2px; }
+
+  .callout { background: var(--card); border-radius: 12px; padding: 16px 20px; margin: 16px 0; font-size: 0.92rem; }
+  .callout p:last-child { margin: 0; }
+
+  .contact { margin-top: 8px; background: var(--tile); color: var(--white); border-radius: var(--radius); padding: 28px; text-align: center; }
+  .contact p { color: #D9D3EC; }
+  .contact strong { color: var(--white); }
+  .contact a.btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; margin-top: 6px;
+    border-radius: 8px; background: var(--white); color: var(--purple); font-weight: 600; font-size: 0.92rem; text-decoration: none;
+  }
+  .contact a.btn:hover { background: var(--hi); }
+  .contact a.btn:focus-visible { outline-color: var(--white); }
+
+  .note { color: var(--meta); font-size: 0.85rem; font-weight: 500; margin-top: 32px; text-align: center; }
+  footer { margin-top: 56px; padding: 28px 0; border-top: 1px solid var(--line); text-align: center; color: var(--meta); font-size: 0.8rem; font-weight: 500; }
+</style>
+</head>
+<body>
+
+  <!-- Icons, drawn once and reused in every language -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  </svg>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a href="/"><img src="/Dattivox - logo.svg" alt="Dattivox" /></a>
+      <div class="topbar-right">
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+          <button type="button" data-lang="nl" lang="nl" aria-pressed="false">NL</button>
+        </div>
+        <a class="back" href="/" data-t="back">← Back to dattivox.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════ ENGLISH ═════════════════════════════ -->
+  <article lang="en" class="wrap">
+
+    <header class="hero">
+      <div>
+        <div class="eyebrow">GDPR · EU AI Act</div>
+        <h1>Six promises we put <span>in writing.</span></h1>
+      </div>
+      <p>How Dattivox protects your callers' data. Each promise is backed by the Data Processing Agreement we sign with you.</p>
+    </header>
+
+    <ul class="promises">
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="p-tag">GDPR Ch. V</span></div>
+        <h3>Your data stays in Europe</h3>
+        <p>Processed in Frankfurt and Stockholm, stored in Frankfurt. All AI runs in the EU.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-mic"/></svg></span><span class="p-tag">GDPR Art. 5</span></div>
+        <h3>Calls are never recorded</h3>
+        <p>Audio is handled live, then gone. No voiceprints, no AI training on your calls.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="p-tag">GDPR Art. 32</span></div>
+        <h3>Encrypted, and kept apart</h3>
+        <p>Your own tables, never shared. The level of protection depends on your use case, below.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-bot"/></svg></span><span class="p-tag">AI Act Art. 50</span></div>
+        <h3>Callers know it is an AI</h3>
+        <p>It says so in its greeting, in four languages. A person is one request away.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="p-tag">AI Act · human oversight</span></div>
+        <h3>It only does what you allow</h3>
+        <p>Anything else is blocked. A separate check confirms the caller said yes before a booking.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-bin"/></svg></span><span class="p-tag">GDPR Art. 17</span></div>
+        <h3>Erased when you say so</h3>
+        <p>Transcripts deleted after the period you choose. All data deleted when the contract ends.</p>
+      </li>
+    </ul>
+
+    <div class="block">
+      <div class="block-head">
+        <div class="eyebrow">Encryption, set by your use case</div>
+        <span>Chosen with you at setup. Can be raised at any time.</span>
+      </div>
+      <div class="scroll">
+        <table class="enc">
+          <thead>
+            <tr>
+              <th scope="col"><span hidden>Measure</span></th>
+              <th scope="col"><b>Standard</b>Businesses, front desks</th>
+              <th scope="col" class="hi"><b>Medical</b>Clinics, practices, therapists</th>
+              <th scope="col" class="hi"><b>Public administration</b>Municipalities, public services</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Stored data encrypted (AES-256)</th><td>Yes, key managed by AWS</td><td class="hi"><strong>Yes, your own dedicated key</strong></td><td class="hi"><strong>Yes, your own dedicated key</strong></td></tr>
+            <tr><th scope="row">Continuous backups (any point, last 35 days)</th><td class="no">No</td><td class="hi">Yes</td><td class="hi">Yes</td></tr>
+            <tr><th scope="row">Protection against accidental deletion</th><td class="no">No</td><td class="hi">Yes</td><td class="hi">Yes</td></tr>
+            <tr><th scope="row">At the end of the contract</th><td>Your tables are deleted</td><td class="hi">Key destroyed: every copy unreadable, backups too</td><td class="hi">Key destroyed: every copy unreadable, backups too</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lines">
+        <div><b>Calls, set per phone line</b><span class="sub">depends on your carrier</span></div>
+        <div><b class="req">Required</b><span class="desc">Audio and signalling encrypted, other calls refused. Advised for health and public.</span></div>
+        <div><b>Allowed (default)</b><span class="desc">Encrypted whenever your carrier supports it.</span></div>
+        <div><b class="no">Off</b><span class="desc">Only for carriers that cannot encrypt at all.</span></div>
+      </div>
+    </div>
+
+    <div class="details-intro">
+      <h2>In detail</h2>
+      <p class="section-sub">Data protection, AI transparency and European data residency for the Dattivox AI voice receptionist.</p>
+      <p>This page explains how Dattivox complies with two EU regulations. Both apply directly in every member state:</p>
+      <ul>
+        <li>the <strong>General Data Protection Regulation (GDPR)</strong>, Regulation (EU) 2016/679;</li>
+        <li>the <strong>Artificial Intelligence Act (AI Act)</strong>, Regulation (EU) 2024/1689.</li>
+      </ul>
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#en-summary">Summary</a></li>
+          <li><a href="#en-how">How the platform works</a></li>
+          <li><a href="#en-residency">Data residency</a></li>
+          <li><a href="#en-gdpr">GDPR compliance</a></li>
+          <li><a href="#en-ai-act">AI Act compliance</a></li>
+          <li><a href="#en-resp">Your responsibilities</a></li>
+          <li><a href="#en-sub">Sub-processors</a></li>
+          <li><a href="#en-contact">Contact</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <section id="en-summary">
+      <h2>Summary</h2>
+      <p>Dattivox is an AI voice receptionist. It answers your phone line, helps callers book, move or cancel appointments, answers common questions, and transfers callers to your staff when needed.</p>
+      <p>The platform was designed for organisations that handle sensitive information, such as medical practices, clinics and public administrations. Three principles guide it:</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Principle</th><th scope="col">What it means for you</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Your data stays in Europe</th><td>Calls are processed and data is stored in European data centres: Frankfurt (Germany) and Stockholm (Sweden).</td></tr>
+          <tr><th scope="row">GDPR by design</th><td>Your data is kept apart from other customers' data, it is encrypted, kept only as long as needed, and can be fully erased. Dattivox acts as your processor under a Data Processing Agreement.</td></tr>
+          <tr><th scope="row">Transparent, supervised AI</th><td>Callers are told they are speaking with an AI assistant. The AI can only take the actions you allow, it asks the caller to confirm before booking, and a human is always reachable.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="en-how">
+      <h2>How the platform works</h2>
+      <p class="section-sub">The path a call takes, and where each step runs.</p>
+      <div class="flow">
+        <div class="flow-step"><div class="label">Caller</div><p>Calls your usual phone number.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-step"><div class="label">Your phone system (PBX)</div><p>SIP connection straight to Dattivox, with TLS and SRTP encryption available (see <a href="#en-encryption">Encryption by use case</a>).</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-eu">
+          <div class="label">Dattivox · AWS Europe</div>
+          <div class="flow-step"><div class="label">Call handling · Frankfurt, Germany</div><p>Receives the call and streams audio in real time. Enforces the rules you set: allowed actions, opening hours.</p></div>
+          <div class="flow-step"><div class="label">Voice AI · Stockholm, Sweden</div><p>Amazon Nova Sonic understands and speaks English, French and German.</p></div>
+          <div class="flow-step"><div class="label">Storage · Frankfurt, Germany</div><p>Call transcripts and statistics, in encrypted tables reserved for you. Your configuration: call flows, prompts, opening hours.</p></div>
+          <div class="flow-step"><div class="label">Admin console · Frankfurt</div><p>Sign-in required.</p></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">↓<span>only for actions you enable</span></div>
+        <div class="flow-step"><div class="label">Your own systems</div><p>For example your practice management software.</p></div>
+      </div>
+      <p><strong>Dutch-language calls</strong> are handled by Microsoft Azure's speech AI service, deployed in an <strong>EU Data Zone</strong>: Microsoft processes the data inside the European Union only.</p>
+
+      <h3>Where each kind of data is processed</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Where it is processed</th><th scope="col">Where it is stored</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Call audio (the caller's voice)</th><td>Frankfurt and Stockholm, in real time</td><td><strong>Not recorded or stored</strong></td></tr>
+          <tr><th scope="row">Call transcripts and call summaries</th><td>Frankfurt and Stockholm (AI)</td><td>Frankfurt, encrypted</td></tr>
+          <tr><th scope="row">Appointment details</th><td>Frankfurt</td><td>In your own practice management system</td></tr>
+          <tr><th scope="row">System logs</th><td>Frankfurt</td><td>Frankfurt, phone numbers masked, deleted after 30 days</td></tr>
+          <tr><th scope="row">Admin accounts and configuration</th><td>Frankfurt</td><td>Frankfurt, encrypted</td></tr>
+          <tr><th scope="row">Dutch-language call AI</th><td>Microsoft Azure, EU Data Zone</td><td>Not stored by Microsoft</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="en-residency">
+      <h2>Data residency: your data stays in Europe</h2>
+      <ul>
+        <li><strong>Hosting.</strong> All Dattivox infrastructure runs on Amazon Web Services in the <strong>Frankfurt (Germany)</strong> region. AI voice processing runs in the <strong>Stockholm (Sweden)</strong> region. Both are in the European Union.</li>
+        <li><strong>EU-only AI models.</strong> Every AI model the platform calls (the voice model and the smaller models that write summaries and check consent) runs in an EU region or through an <em>EU-only</em> routing profile. With such a profile, requests are only served from European data centres.</li>
+        <li><strong>No AI training on your data.</strong> Amazon Bedrock and Microsoft Azure OpenAI do not use your prompts, conversations or outputs to train their models, and do not share them with the model makers.</li>
+        <li><strong>No third-party phone carrier.</strong> On the standard setup, your phone system connects <strong>directly</strong> to Dattivox. Call audio does not pass through an outside telephony provider.</li>
+        <li><strong>A region for each customer, if needed.</strong> If your organisation needs data kept in a specific EU region, your tables can be placed there.</li>
+        <li><strong>Backups</strong> stay in the same European region as the data.</li>
+      </ul>
+      <div class="callout"><p><strong>About US cloud providers.</strong> AWS and Microsoft are US-based companies. Data is processed and stored in EU regions only, and both providers sign the Standard Contractual Clauses (SCCs) and are certified under the EU-US Data Privacy Framework. This covers the rare case of remote support access. Medical and public-administration data is also encrypted with a key reserved for your organisation (see <a href="#en-encryption">Encryption by use case</a>).</p></div>
+    </section>
+
+    <section id="en-gdpr">
+      <h2>GDPR compliance</h2>
+
+      <h3>Roles</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Role</th><th scope="col">Who</th><th scope="col">Responsibility</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Controller</th><td>Your organisation</td><td>Decides why and how caller data is processed (for example to manage appointments)</td></tr>
+          <tr><th scope="row">Processor</th><td>Dattivox</td><td>Processes caller data only on your documented instructions, under a Data Processing Agreement (Art. 28 GDPR)</td></tr>
+          <tr><th scope="row">Sub-processors</th><td>Amazon Web Services (EU), Microsoft Azure (EU Data Zone, Dutch calls only)</td><td>Hosting and AI processing, each under its own GDPR data processing terms</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dattivox signs a <strong>Data Processing Agreement (DPA)</strong> with every customer. The DPA lists all sub-processors. We tell you in advance before we add or replace one.</p>
+
+      <h3>Data minimisation and purpose limitation (Art. 5)</h3>
+      <ul>
+        <li><strong>No call recordings.</strong> Caller audio is streamed and processed in real time only. It is never saved.</li>
+        <li><strong>Only what the call needs.</strong> The assistant asks only for the details your call flow needs (for example a name and date of birth to find a patient record).</li>
+        <li><strong>Masked logs.</strong> Technical logs mask phone numbers and other personal details (for example <code>+32*****000</code>) and are deleted automatically after <strong>30 days</strong>.</li>
+        <li><strong>No marketing use and no profiling.</strong> Caller data is used only to handle the call and to give you call statistics. It is never sold, never used to advertise, and never used to train AI models.</li>
+        <li><strong>No voice biometrics.</strong> Voices are not used to identify people. No voiceprints are created.</li>
+      </ul>
+
+      <h3 id="en-security">Security of processing (Art. 32)</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Detail</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Separate data for each customer</th><td>Each customer gets <strong>dedicated database tables</strong>. Customers do not share a table, so data cannot cross from one customer to another.</td></tr>
+          <tr><th scope="row">Encryption at rest</th><td>All data is encrypted. Medical and public-administration customers get their <strong>own encryption key</strong>, used only for their data (see <a href="#en-encryption">Encryption by use case</a>).</td></tr>
+          <tr><th scope="row">Encryption in transit</th><td>All web and service connections use TLS. Calls can use encrypted signalling (SIP over TLS) and encrypted audio (SRTP), and we can make encrypted audio mandatory for your line (see <a href="#en-encryption">Encryption by use case</a>).</td></tr>
+          <tr><th scope="row">Access control</th><td>The admin console needs a personal login. Accounts are created only by an administrator (there is no public sign-up). Each user sees only their own organisation's data.</td></tr>
+          <tr><th scope="row">Secrets management</th><td>Passwords for your connected systems (for example your practice software) are kept in a dedicated encrypted vault, separately for each customer. Staff never see them.</td></tr>
+          <tr><th scope="row">Private network</th><td>Internal services run in a private network that cannot be reached from the internet.</td></tr>
+          <tr><th scope="row">Backups and recovery</th><td>Medical and public-administration customers get continuous backups (point-in-time recovery) and protection against accidental deletion.</td></tr>
+          <tr><th scope="row">Monitoring</th><td>Calls are monitored for errors and unusual behaviour, with automatic alerts.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="en-encryption">Encryption by use case</h3>
+      <p>When we set up your organisation on Dattivox, we choose its <strong>data classification</strong> with you. The classification sets how your stored data is protected.</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col"><span hidden>Measure</span></th><th scope="col">Standard</th><th scope="col">Medical</th><th scope="col">Public administration</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Typical customers</th><td>Businesses, general front desks</td><td>Clinics, dental and medical practices, therapists</td><td>Municipalities, public services</td></tr>
+          <tr><th scope="row">Encryption at rest</th><td>Yes, AES-256 with a key managed by AWS</td><td>Yes, AES-256 with a <strong>dedicated key for your organisation only</strong> (AWS KMS)</td><td>Yes, AES-256 with a <strong>dedicated key for your organisation only</strong> (AWS KMS)</td></tr>
+          <tr><th scope="row">Continuous backups (restore to any point in the last 35 days)</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Protection against accidental deletion</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Erasure at end of contract</th><td>Your tables are deleted</td><td><strong>Crypto-shredding</strong>: we delete your key, which makes all your data, backups included, permanently unreadable</td><td><strong>Crypto-shredding</strong>, as for Medical</td></tr>
+        </tbody>
+      </table></div>
+      <p>The classification can be raised at any time, for example from Standard to Medical. Lowering it never removes backups or deletion protection that are already in place.</p>
+      <p><strong>Encryption of calls (in transit)</strong> is set separately for each phone line, because it depends on what your telephone carrier supports, not on the type of data:</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Call encryption level</th><th scope="col">What it means</th><th scope="col">When to use it</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Required</th><td>Signalling is encrypted (SIP over TLS) and audio is encrypted (SRTP). Unencrypted calls are refused.</td><td>Recommended for healthcare and public administration, once we have confirmed your carrier supports it</td></tr>
+          <tr><th scope="row">Allowed (default)</th><td>Audio is encrypted whenever your carrier supports it. If it does not, the call still goes through without encryption.</td><td>During setup, or when the carrier's support is not yet confirmed</td></tr>
+          <tr><th scope="row">Off</th><td>No call encryption</td><td>Only for carriers that cannot handle encryption at all</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>For every customer, whatever the classification:</strong></p>
+      <ul>
+        <li>web traffic, the admin console and connections between our services use TLS;</li>
+        <li>your phone line password is generated by the platform, shown to you once, and only stored encrypted;</li>
+        <li>passwords for the systems you connect (for example your practice software) are stored in an encrypted vault, one per customer, and are never shown again after you enter them.</li>
+      </ul>
+
+      <h3>Data subject rights (Art. 15 to 22)</h3>
+      <p>Dattivox helps you answer requests from callers:</p>
+      <ul>
+        <li><strong>Access and portability.</strong> Call transcripts and data can be exported on request.</li>
+        <li><strong>Rectification.</strong> Appointment data lives in your own practice system, where you correct it as usual.</li>
+        <li><strong>Erasure ("right to be forgotten").</strong> Individual records can be deleted. When a contract ends, all your data is deleted. For medical and public-administration customers it is destroyed by <strong>deleting your dedicated encryption key</strong> (<em>crypto-shredding</em>, see <a href="#en-encryption">Encryption by use case</a>), which makes every copy permanently unreadable, backups included.</li>
+        <li><strong>No automated decisions with legal effect (Art. 22).</strong> The assistant only handles administrative tasks: appointments, information, call routing. It makes no decision with a legal or similarly significant effect on a caller, and it never gives medical advice.</li>
+      </ul>
+
+      <h3>Retention (Art. 5(1)(e))</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Default retention</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Call audio</th><td>Not stored</td></tr>
+          <tr><th scope="row">System logs</th><td>30 days</td></tr>
+          <tr><th scope="row">Call transcripts and statistics</th><td>Set by you (automatic deletion after the period you choose)</td></tr>
+          <tr><th scope="row">Configuration</th><td>For the length of the contract</td></tr>
+        </tbody>
+      </table></div>
+      <p>At the end of the contract, data is deleted or returned, as you choose. Deletion is confirmed in writing.</p>
+
+      <h3>Health data (Art. 9)</h3>
+      <p>When callers mention why they are calling (for example the reason for a dental appointment), that can be health data. For healthcare customers:</p>
+      <ul>
+        <li>the controller's legal basis is usually <strong>Art. 9(2)(h)</strong> (provision of health care);</li>
+        <li>Dattivox sets up your organisation with the <strong>Medical</strong> classification: a dedicated encryption key, continuous backups and deletion protection (see <a href="#en-encryption">Encryption by use case</a>);</li>
+        <li>we recommend <strong>required</strong> call encryption once your carrier is confirmed;</li>
+        <li>the assistant collects only what is needed to book the appointment.</li>
+      </ul>
+
+      <h3>Breach notification (Art. 33)</h3>
+      <p>If a personal data breach happens, Dattivox notifies you <strong>without undue delay</strong>, so that you can meet the 72-hour deadline to inform your supervisory authority. The notification includes all the details we have at that point.</p>
+
+      <h3>Data Protection Impact Assessment (Art. 35)</h3>
+      <p>For healthcare and public-sector customers, Dattivox provides the technical information you need for your own DPIA: data flows, security measures and sub-processors.</p>
+    </section>
+
+    <section id="en-ai-act">
+      <h2>EU AI Act compliance</h2>
+      <p class="section-sub">The EU AI Act (Regulation (EU) 2024/1689) sorts AI systems by risk level. Here is how Dattivox fits in.</p>
+
+      <h3>Risk classification</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Is it a prohibited practice (Art. 5)?</th><td><strong>No.</strong> No manipulation, no social scoring, no biometric identification, no emotion recognition from voice.</td></tr>
+          <tr><th scope="row">Is it a high-risk system (Annex III)?</th><td><strong>No.</strong> The assistant handles front-desk tasks (appointments, information, call routing). It does not decide on access to health care, public benefits, employment or credit.</td></tr>
+          <tr><th scope="row">Does it have transparency obligations (Art. 50)?</th><td><strong>Yes.</strong> It is an AI system that talks directly with people, so callers must know they are speaking with an AI. Dattivox meets this requirement (see below).</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dattivox is a <strong>limited-risk</strong> AI system. Dattivox is the <strong>provider</strong> of the system and your organisation is the <strong>deployer</strong>.</p>
+
+      <h3>Transparency towards callers (Art. 50)</h3>
+      <ul>
+        <li>The assistant <strong>introduces itself as an AI assistant</strong> (for example "I am the AI front desk assistant of…"). This is built into the default greeting and role description in all four languages (EN, FR, NL, DE).</li>
+        <li>Callers can <strong>ask for a human</strong> at any time, and the assistant transfers the call to your staff within the opening hours you set.</li>
+      </ul>
+
+      <h3>Human oversight and control</h3>
+      <p>The AI does not act freely. You keep control:</p>
+      <ul>
+        <li><strong>Only allowed actions.</strong> You design the call flow in the visual Journey editor. The assistant can only perform the actions you allow for each type of request. Anything not allowed is blocked by the platform, whatever the AI "wants" to do.</li>
+        <li><strong>Confirmation before booking.</strong> Before an appointment is booked, a <strong>separate, independent check</strong> confirms that the caller really agreed. The AI cannot approve its own action.</li>
+        <li><strong>Transfer to a human.</strong> Callers who need a person are transferred. With a warm transfer, the assistant first gives your receptionist a short summary of the call.</li>
+        <li><strong>Opening hours are respected.</strong> Outside your opening hours, the assistant does not promise transfers it cannot make. Instead it gives your contact details or invites the caller to call back.</li>
+        <li><strong>Test before going live.</strong> The built-in call simulator lets you test your call flow with simulated callers before it reaches real patients or citizens.</li>
+        <li><strong>Full traceability.</strong> Every call is logged with its transcript, the actions taken and their results, so you can review and audit the assistant's behaviour.</li>
+      </ul>
+
+      <h3>Accuracy and robustness (Art. 15 principles)</h3>
+      <ul>
+        <li>The assistant answers from <strong>your own content</strong> (your call flow and knowledge base). It is told never to make up information, and it transfers the caller when it cannot help.</li>
+        <li>Every release is checked with automated tests and scenario evaluations in all supported languages before it goes live.</li>
+        <li>If a supporting AI service is briefly unavailable, the platform falls back to safe behaviour (for example transferring the call) instead of failing silently.</li>
+      </ul>
+
+      <h3>General-purpose AI models</h3>
+      <p>The underlying language models (Amazon Nova and Microsoft Azure OpenAI) are general-purpose AI models. Their providers, Amazon and Microsoft, handle the obligations that apply to general-purpose AI model providers (Art. 53). Dattivox builds on these models and adds its own controls on top.</p>
+
+      <h3>AI literacy (Art. 4)</h3>
+      <p>Dattivox provides user documentation in four languages, and onboarding for your staff, so the people who set up and supervise the assistant understand what it can and cannot do.</p>
+    </section>
+
+    <section id="en-resp">
+      <h2>Your responsibilities as controller and deployer</h2>
+      <p class="section-sub">Some obligations stay with your organisation. Dattivox helps with each of them.</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Your obligation</th><th scope="col">How Dattivox helps</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tell callers about data processing (Art. 13 GDPR)</th><td>Template wording for your privacy notice and for an optional message at the start of calls</td></tr>
+          <tr><th scope="row">Choose a legal basis</th><td>Guidance for healthcare (Art. 9(2)(h)) and public-sector use cases</td></tr>
+          <tr><th scope="row">Keep a record of processing (Art. 30)</th><td>Description of processing activities, data categories and sub-processors</td></tr>
+          <tr><th scope="row">Carry out a DPIA where needed</th><td>Technical annex with data flows and security measures</td></tr>
+          <tr><th scope="row">Use the AI as intended and supervise it</th><td>Call flow editor, simulator, call logs and statistics</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="en-sub">
+      <h2>Sub-processors</h2>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Sub-processor</th><th scope="col">Service</th><th scope="col">Location of processing</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hosting, database, storage, AI models (Amazon Bedrock)</td><td>Frankfurt (DE), Stockholm (SE)</td></tr>
+          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>Speech AI for Dutch-language calls (Azure AI, EU Data Zone)</td><td>European Union</td></tr>
+        </tbody>
+      </table></div>
+      <p>Optional integrations that <strong>you</strong> turn on (for example your practice management system or a helpdesk tool) are your own providers. Dattivox sends them only the data each action needs.</p>
+    </section>
+
+    <section id="en-contact">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>For questions about data protection or AI compliance, or to request the Data Processing Agreement or the technical annex:</p>
+        <p><strong>Dattivox / Dattico</strong><br />Rue des Pères Blancs 4, 1040 Bruxelles</p>
+        <p>Data protection contact:</p>
+        <a class="btn" href="mailto:privacy@dattico.com">privacy@dattico.com</a>
+      </div>
+    </section>
+
+    <p class="note">This page describes the Dattivox platform as of December 2026. It is provided for information and does not replace the contractual terms of the Data Processing Agreement.</p>
+  </article>
+
+  <!-- ═════════════════════════════ FRANÇAIS ═════════════════════════════ -->
+  <article lang="fr" class="wrap" hidden>
+
+    <header class="hero">
+      <div>
+        <div class="eyebrow">RGPD · AI Act européen</div>
+        <h1>Six engagements, <span>noir sur blanc.</span></h1>
+      </div>
+      <p>Comment Dattivox protège les données de vos appelants. Chaque engagement est repris dans le contrat de sous-traitance (DPA) que nous signons avec vous.</p>
+    </header>
+
+    <ul class="promises">
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="p-tag">RGPD chap. V</span></div>
+        <h3>Vos données restent en Europe</h3>
+        <p>Traitées à Francfort et Stockholm, stockées à Francfort. Toute l'IA tourne dans l'UE.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-mic"/></svg></span><span class="p-tag">RGPD art. 5</span></div>
+        <h3>Les appels ne sont jamais enregistrés</h3>
+        <p>L'audio est traité en direct, puis disparaît. Aucune empreinte vocale, aucun entraînement d'IA sur vos appels.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="p-tag">RGPD art. 32</span></div>
+        <h3>Chiffrées et cloisonnées</h3>
+        <p>Vos propres tables, jamais partagées. Le niveau de protection dépend de votre cas d'usage, voir ci-dessous.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-bot"/></svg></span><span class="p-tag">AI Act art. 50</span></div>
+        <h3>L'appelant sait qu'il parle à une IA</h3>
+        <p>L'assistant le dit dès l'accueil, en quatre langues. Il suffit de demander pour parler à une personne.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="p-tag">AI Act · contrôle humain</span></div>
+        <h3>Il ne fait que ce que vous autorisez</h3>
+        <p>Tout le reste est bloqué. Avant une réservation, un contrôle distinct vérifie que l'appelant a bien dit oui.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-bin"/></svg></span><span class="p-tag">RGPD art. 17</span></div>
+        <h3>Effacées quand vous le décidez</h3>
+        <p>Transcriptions supprimées après la durée que vous choisissez. Toutes les données supprimées à la fin du contrat.</p>
+      </li>
+    </ul>
+
+    <div class="block">
+      <div class="block-head">
+        <div class="eyebrow">Chiffrement selon votre cas d'usage</div>
+        <span>Choisi avec vous à la mise en place. Peut être renforcé à tout moment.</span>
+      </div>
+      <div class="scroll">
+        <table class="enc">
+          <thead>
+            <tr>
+              <th scope="col"><span hidden>Mesure</span></th>
+              <th scope="col"><b>Standard</b>Entreprises, accueils</th>
+              <th scope="col" class="hi"><b>Médical</b>Cliniques, cabinets, thérapeutes</th>
+              <th scope="col" class="hi"><b>Administration publique</b>Communes, services publics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Données stockées chiffrées (AES-256)</th><td>Oui, clé gérée par AWS</td><td class="hi"><strong>Oui, votre propre clé dédiée</strong></td><td class="hi"><strong>Oui, votre propre clé dédiée</strong></td></tr>
+            <tr><th scope="row">Sauvegardes continues (à tout moment, 35 derniers jours)</th><td class="no">Non</td><td class="hi">Oui</td><td class="hi">Oui</td></tr>
+            <tr><th scope="row">Protection contre la suppression accidentelle</th><td class="no">Non</td><td class="hi">Oui</td><td class="hi">Oui</td></tr>
+            <tr><th scope="row">À la fin du contrat</th><td>Vos tables sont supprimées</td><td class="hi">Clé détruite : toutes les copies deviennent illisibles, sauvegardes comprises</td><td class="hi">Clé détruite : toutes les copies deviennent illisibles, sauvegardes comprises</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lines">
+        <div><b>Appels, réglé par ligne</b><span class="sub">selon votre opérateur</span></div>
+        <div><b class="req">Obligatoire</b><span class="desc">Audio et signalisation chiffrés, autres appels refusés. Conseillé pour la santé et le secteur public.</span></div>
+        <div><b>Autorisé (par défaut)</b><span class="desc">Chiffré dès que votre opérateur le permet.</span></div>
+        <div><b class="no">Désactivé</b><span class="desc">Uniquement pour les opérateurs qui ne savent pas chiffrer.</span></div>
+      </div>
+    </div>
+
+    <div class="details-intro">
+      <h2>En détail</h2>
+      <p class="section-sub">Protection des données, transparence de l'IA et localisation européenne des données pour le réceptionniste vocal IA Dattivox.</p>
+      <p>Cette page explique comment Dattivox respecte deux règlements européens. Tous deux s'appliquent directement dans chaque État membre :</p>
+      <ul>
+        <li>le <strong>règlement général sur la protection des données (RGPD)</strong>, règlement (UE) 2016/679 ;</li>
+        <li>le <strong>règlement sur l'intelligence artificielle (AI Act)</strong>, règlement (UE) 2024/1689.</li>
+      </ul>
+      <nav class="toc" aria-label="Sommaire">
+        <ol>
+          <li><a href="#fr-summary">Résumé</a></li>
+          <li><a href="#fr-how">Fonctionnement de la plateforme</a></li>
+          <li><a href="#fr-residency">Localisation des données</a></li>
+          <li><a href="#fr-gdpr">Conformité au RGPD</a></li>
+          <li><a href="#fr-ai-act">Conformité à l'AI Act</a></li>
+          <li><a href="#fr-resp">Vos responsabilités</a></li>
+          <li><a href="#fr-sub">Sous-traitants ultérieurs</a></li>
+          <li><a href="#fr-contact">Contact</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <section id="fr-summary">
+      <h2>Résumé</h2>
+      <p>Dattivox est un réceptionniste vocal IA. Il répond à votre ligne téléphonique, aide les appelants à prendre, déplacer ou annuler un rendez-vous, répond aux questions courantes et transfère l'appel à votre équipe si nécessaire.</p>
+      <p>La plateforme a été conçue pour les organisations qui traitent des informations sensibles, comme les cabinets médicaux, les cliniques et les administrations publiques. Trois principes la guident :</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Principe</th><th scope="col">Ce que cela signifie pour vous</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Vos données restent en Europe</th><td>Les appels sont traités et les données stockées dans des centres de données européens : Francfort (Allemagne) et Stockholm (Suède).</td></tr>
+          <tr><th scope="row">Le RGPD dès la conception</th><td>Vos données sont séparées de celles des autres clients, chiffrées, conservées uniquement le temps nécessaire, et peuvent être entièrement effacées. Dattivox agit comme votre sous-traitant dans le cadre d'un contrat de sous-traitance.</td></tr>
+          <tr><th scope="row">Une IA transparente et supervisée</th><td>Les appelants sont informés qu'ils parlent à un assistant IA. L'IA ne peut effectuer que les actions que vous autorisez, elle demande confirmation à l'appelant avant de réserver, et une personne reste toujours joignable.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="fr-how">
+      <h2>Fonctionnement de la plateforme</h2>
+      <p class="section-sub">Le chemin d'un appel, et où chaque étape est traitée.</p>
+      <div class="flow">
+        <div class="flow-step"><div class="label">Appelant</div><p>Appelle votre numéro habituel.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-step"><div class="label">Votre central téléphonique (PBX)</div><p>Connexion SIP directe vers Dattivox, avec chiffrement TLS et SRTP disponible (voir <a href="#fr-encryption">Chiffrement selon le cas d'usage</a>).</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-eu">
+          <div class="label">Dattivox · AWS Europe</div>
+          <div class="flow-step"><div class="label">Gestion des appels · Francfort, Allemagne</div><p>Reçoit l'appel et transmet l'audio en temps réel. Applique les règles que vous fixez : actions autorisées, heures d'ouverture.</p></div>
+          <div class="flow-step"><div class="label">IA vocale · Stockholm, Suède</div><p>Amazon Nova Sonic comprend et parle l'anglais, le français et l'allemand.</p></div>
+          <div class="flow-step"><div class="label">Stockage · Francfort, Allemagne</div><p>Transcriptions et statistiques d'appels, dans des tables chiffrées qui vous sont réservées. Votre configuration : parcours d'appel, instructions, heures d'ouverture.</p></div>
+          <div class="flow-step"><div class="label">Console d'administration · Francfort</div><p>Connexion obligatoire.</p></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">↓<span>uniquement pour les actions que vous activez</span></div>
+        <div class="flow-step"><div class="label">Vos propres systèmes</div><p>Par exemple votre logiciel de gestion de cabinet.</p></div>
+      </div>
+      <p>Les <strong>appels en néerlandais</strong> sont traités par le service d'IA vocale de Microsoft Azure, déployé dans une <strong>EU Data Zone</strong> : Microsoft traite les données uniquement au sein de l'Union européenne.</p>
+
+      <h3>Où chaque type de donnée est traité</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Donnée</th><th scope="col">Lieu de traitement</th><th scope="col">Lieu de stockage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audio de l'appel (la voix de l'appelant)</th><td>Francfort et Stockholm, en temps réel</td><td><strong>Ni enregistré ni stocké</strong></td></tr>
+          <tr><th scope="row">Transcriptions et résumés d'appels</th><td>Francfort et Stockholm (IA)</td><td>Francfort, chiffrés</td></tr>
+          <tr><th scope="row">Détails des rendez-vous</th><td>Francfort</td><td>Dans votre propre logiciel de gestion</td></tr>
+          <tr><th scope="row">Journaux système</th><td>Francfort</td><td>Francfort, numéros masqués, supprimés après 30 jours</td></tr>
+          <tr><th scope="row">Comptes administrateurs et configuration</th><td>Francfort</td><td>Francfort, chiffrés</td></tr>
+          <tr><th scope="row">IA des appels en néerlandais</th><td>Microsoft Azure, EU Data Zone</td><td>Non stockées par Microsoft</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="fr-residency">
+      <h2>Localisation des données : vos données restent en Europe</h2>
+      <ul>
+        <li><strong>Hébergement.</strong> Toute l'infrastructure Dattivox tourne sur Amazon Web Services dans la région de <strong>Francfort (Allemagne)</strong>. Le traitement vocal par IA a lieu dans la région de <strong>Stockholm (Suède)</strong>. Les deux se trouvent dans l'Union européenne.</li>
+        <li><strong>Des modèles d'IA uniquement européens.</strong> Chaque modèle d'IA utilisé par la plateforme (le modèle vocal et les modèles plus petits qui rédigent les résumés et vérifient le consentement) tourne dans une région de l'UE ou via un profil de routage <em>EU-only</em>. Avec un tel profil, les requêtes sont servies uniquement depuis des centres de données européens.</li>
+        <li><strong>Aucun entraînement d'IA sur vos données.</strong> Amazon Bedrock et Microsoft Azure OpenAI n'utilisent pas vos instructions, conversations ou résultats pour entraîner leurs modèles, et ne les partagent pas avec les éditeurs de modèles.</li>
+        <li><strong>Aucun opérateur téléphonique tiers.</strong> Dans la configuration standard, votre central se connecte <strong>directement</strong> à Dattivox. L'audio ne passe par aucun opérateur de téléphonie extérieur.</li>
+        <li><strong>Une région par client, si nécessaire.</strong> Si votre organisation doit conserver ses données dans une région précise de l'UE, vos tables peuvent y être placées.</li>
+        <li><strong>Les sauvegardes</strong> restent dans la même région européenne que les données.</li>
+      </ul>
+      <div class="callout"><p><strong>À propos des fournisseurs cloud américains.</strong> AWS et Microsoft sont des entreprises américaines. Les données sont traitées et stockées uniquement dans des régions de l'UE, et les deux fournisseurs signent les clauses contractuelles types (CCT) et sont certifiés dans le cadre du Data Privacy Framework UE-États-Unis. Cela couvre le cas rare d'un accès à distance par le support. Les données médicales et de l'administration publique sont en outre chiffrées avec une clé réservée à votre organisation (voir <a href="#fr-encryption">Chiffrement selon le cas d'usage</a>).</p></div>
+    </section>
+
+    <section id="fr-gdpr">
+      <h2>Conformité au RGPD</h2>
+
+      <h3>Rôles</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Rôle</th><th scope="col">Qui</th><th scope="col">Responsabilité</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Responsable du traitement</th><td>Votre organisation</td><td>Décide pourquoi et comment les données des appelants sont traitées (par exemple pour gérer les rendez-vous)</td></tr>
+          <tr><th scope="row">Sous-traitant</th><td>Dattivox</td><td>Traite les données des appelants uniquement sur vos instructions documentées, dans le cadre d'un contrat de sous-traitance (art. 28 RGPD)</td></tr>
+          <tr><th scope="row">Sous-traitants ultérieurs</th><td>Amazon Web Services (UE), Microsoft Azure (EU Data Zone, appels en néerlandais uniquement)</td><td>Hébergement et traitement par IA, chacun selon ses propres conditions de traitement RGPD</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dattivox signe un <strong>contrat de sous-traitance (DPA)</strong> avec chaque client. Le DPA liste tous les sous-traitants ultérieurs. Nous vous prévenons à l'avance avant d'en ajouter ou d'en remplacer un.</p>
+
+      <h3>Minimisation des données et limitation des finalités (art. 5)</h3>
+      <ul>
+        <li><strong>Aucun enregistrement d'appel.</strong> L'audio est transmis et traité uniquement en temps réel. Il n'est jamais sauvegardé.</li>
+        <li><strong>Seulement ce dont l'appel a besoin.</strong> L'assistant ne demande que les informations nécessaires à votre parcours d'appel (par exemple un nom et une date de naissance pour retrouver un dossier patient).</li>
+        <li><strong>Journaux masqués.</strong> Les journaux techniques masquent les numéros de téléphone et autres données personnelles (par exemple <code>+32*****000</code>) et sont supprimés automatiquement après <strong>30 jours</strong>.</li>
+        <li><strong>Aucun usage marketing, aucun profilage.</strong> Les données des appelants servent uniquement à traiter l'appel et à vous fournir des statistiques. Elles ne sont jamais vendues, jamais utilisées à des fins publicitaires et jamais utilisées pour entraîner des modèles d'IA.</li>
+        <li><strong>Aucune biométrie vocale.</strong> Les voix ne servent pas à identifier les personnes. Aucune empreinte vocale n'est créée.</li>
+      </ul>
+
+      <h3 id="fr-security">Sécurité du traitement (art. 32)</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Mesure</th><th scope="col">Détail</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Données séparées par client</th><td>Chaque client dispose de <strong>tables de base de données dédiées</strong>. Les clients ne partagent aucune table : les données ne peuvent pas passer d'un client à l'autre.</td></tr>
+          <tr><th scope="row">Chiffrement au repos</th><td>Toutes les données sont chiffrées. Les clients du secteur médical et de l'administration publique disposent de leur <strong>propre clé de chiffrement</strong>, utilisée uniquement pour leurs données (voir <a href="#fr-encryption">Chiffrement selon le cas d'usage</a>).</td></tr>
+          <tr><th scope="row">Chiffrement en transit</th><td>Toutes les connexions web et entre services utilisent TLS. Les appels peuvent utiliser une signalisation chiffrée (SIP over TLS) et un audio chiffré (SRTP), et nous pouvons rendre l'audio chiffré obligatoire pour votre ligne (voir <a href="#fr-encryption">Chiffrement selon le cas d'usage</a>).</td></tr>
+          <tr><th scope="row">Contrôle d'accès</th><td>La console d'administration exige une connexion personnelle. Les comptes sont créés uniquement par un administrateur (pas d'inscription publique). Chaque utilisateur ne voit que les données de sa propre organisation.</td></tr>
+          <tr><th scope="row">Gestion des secrets</th><td>Les mots de passe de vos systèmes connectés (par exemple votre logiciel de cabinet) sont conservés dans un coffre-fort chiffré dédié, séparément pour chaque client. Notre personnel ne les voit jamais.</td></tr>
+          <tr><th scope="row">Réseau privé</th><td>Les services internes tournent dans un réseau privé inaccessible depuis internet.</td></tr>
+          <tr><th scope="row">Sauvegardes et restauration</th><td>Les clients du secteur médical et de l'administration publique bénéficient de sauvegardes continues (restauration à un instant donné) et d'une protection contre la suppression accidentelle.</td></tr>
+          <tr><th scope="row">Surveillance</th><td>Les appels sont surveillés pour détecter les erreurs et les comportements inhabituels, avec alertes automatiques.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="fr-encryption">Chiffrement selon le cas d'usage</h3>
+      <p>Lors de la mise en place de votre organisation sur Dattivox, nous choisissons avec vous sa <strong>classification des données</strong>. Cette classification détermine la protection de vos données stockées.</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col"><span hidden>Mesure</span></th><th scope="col">Standard</th><th scope="col">Médical</th><th scope="col">Administration publique</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Clients types</th><td>Entreprises, accueils généraux</td><td>Cliniques, cabinets dentaires et médicaux, thérapeutes</td><td>Communes, services publics</td></tr>
+          <tr><th scope="row">Chiffrement au repos</th><td>Oui, AES-256 avec une clé gérée par AWS</td><td>Oui, AES-256 avec une <strong>clé dédiée à votre seule organisation</strong> (AWS KMS)</td><td>Oui, AES-256 avec une <strong>clé dédiée à votre seule organisation</strong> (AWS KMS)</td></tr>
+          <tr><th scope="row">Sauvegardes continues (restauration à tout moment sur les 35 derniers jours)</th><td>Non</td><td>Oui</td><td>Oui</td></tr>
+          <tr><th scope="row">Protection contre la suppression accidentelle</th><td>Non</td><td>Oui</td><td>Oui</td></tr>
+          <tr><th scope="row">Effacement en fin de contrat</th><td>Vos tables sont supprimées</td><td><strong>Crypto-shredding</strong> : nous supprimons votre clé, ce qui rend toutes vos données, sauvegardes comprises, définitivement illisibles</td><td><strong>Crypto-shredding</strong>, comme pour Médical</td></tr>
+        </tbody>
+      </table></div>
+      <p>La classification peut être relevée à tout moment, par exemple de Standard à Médical. L'abaisser ne supprime jamais les sauvegardes ou la protection contre la suppression déjà en place.</p>
+      <p>Le <strong>chiffrement des appels (en transit)</strong> se règle séparément pour chaque ligne téléphonique, car il dépend de ce que votre opérateur prend en charge, et non du type de données :</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Niveau de chiffrement des appels</th><th scope="col">Ce que cela signifie</th><th scope="col">Quand l'utiliser</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Obligatoire</th><td>La signalisation est chiffrée (SIP over TLS) et l'audio est chiffré (SRTP). Les appels non chiffrés sont refusés.</td><td>Recommandé pour la santé et l'administration publique, une fois que nous avons confirmé que votre opérateur le prend en charge</td></tr>
+          <tr><th scope="row">Autorisé (par défaut)</th><td>L'audio est chiffré dès que votre opérateur le permet. Sinon, l'appel passe quand même, sans chiffrement.</td><td>Pendant la mise en place, ou tant que la prise en charge par l'opérateur n'est pas confirmée</td></tr>
+          <tr><th scope="row">Désactivé</th><td>Aucun chiffrement des appels</td><td>Uniquement pour les opérateurs qui ne savent pas du tout gérer le chiffrement</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Pour tous les clients, quelle que soit la classification :</strong></p>
+      <ul>
+        <li>le trafic web, la console d'administration et les connexions entre nos services utilisent TLS ;</li>
+        <li>le mot de passe de votre ligne téléphonique est généré par la plateforme, affiché une seule fois, et stocké uniquement sous forme chiffrée ;</li>
+        <li>les mots de passe des systèmes que vous connectez (par exemple votre logiciel de cabinet) sont stockés dans un coffre-fort chiffré, un par client, et ne sont plus jamais affichés après leur saisie.</li>
+      </ul>
+
+      <h3>Droits des personnes concernées (art. 15 à 22)</h3>
+      <p>Dattivox vous aide à répondre aux demandes des appelants :</p>
+      <ul>
+        <li><strong>Accès et portabilité.</strong> Les transcriptions et données d'appel peuvent être exportées sur demande.</li>
+        <li><strong>Rectification.</strong> Les données de rendez-vous se trouvent dans votre propre logiciel de gestion, où vous les corrigez comme d'habitude.</li>
+        <li><strong>Effacement (« droit à l'oubli »).</strong> Les enregistrements individuels peuvent être supprimés. À la fin d'un contrat, toutes vos données sont supprimées. Pour les clients du secteur médical et de l'administration publique, elles sont détruites en <strong>supprimant votre clé de chiffrement dédiée</strong> (<em>crypto-shredding</em>, voir <a href="#fr-encryption">Chiffrement selon le cas d'usage</a>), ce qui rend chaque copie définitivement illisible, sauvegardes comprises.</li>
+        <li><strong>Aucune décision automatisée produisant des effets juridiques (art. 22).</strong> L'assistant ne traite que des tâches administratives : rendez-vous, informations, orientation des appels. Il ne prend aucune décision produisant des effets juridiques ou affectant l'appelant de manière significative, et ne donne jamais d'avis médical.</li>
+      </ul>
+
+      <h3>Conservation (art. 5, par. 1, e)</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Donnée</th><th scope="col">Durée de conservation par défaut</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audio des appels</th><td>Non stocké</td></tr>
+          <tr><th scope="row">Journaux système</th><td>30 jours</td></tr>
+          <tr><th scope="row">Transcriptions et statistiques</th><td>Fixée par vous (suppression automatique après la durée choisie)</td></tr>
+          <tr><th scope="row">Configuration</th><td>Pendant la durée du contrat</td></tr>
+        </tbody>
+      </table></div>
+      <p>À la fin du contrat, les données sont supprimées ou restituées, selon votre choix. La suppression est confirmée par écrit.</p>
+
+      <h3>Données de santé (art. 9)</h3>
+      <p>Lorsqu'un appelant mentionne le motif de son appel (par exemple la raison d'un rendez-vous chez le dentiste), il peut s'agir de données de santé. Pour les clients du secteur de la santé :</p>
+      <ul>
+        <li>la base légale du responsable du traitement est généralement l'<strong>art. 9, par. 2, h)</strong> (prise en charge sanitaire) ;</li>
+        <li>Dattivox configure votre organisation avec la classification <strong>Médical</strong> : clé de chiffrement dédiée, sauvegardes continues et protection contre la suppression (voir <a href="#fr-encryption">Chiffrement selon le cas d'usage</a>) ;</li>
+        <li>nous recommandons un chiffrement des appels <strong>obligatoire</strong> dès que votre opérateur est confirmé ;</li>
+        <li>l'assistant ne collecte que ce qui est nécessaire pour fixer le rendez-vous.</li>
+      </ul>
+
+      <h3>Notification des violations (art. 33)</h3>
+      <p>En cas de violation de données personnelles, Dattivox vous prévient <strong>dans les meilleurs délais</strong>, pour que vous puissiez respecter le délai de 72 heures pour informer votre autorité de contrôle. La notification contient tous les éléments dont nous disposons à ce moment-là.</p>
+
+      <h3>Analyse d'impact relative à la protection des données (art. 35)</h3>
+      <p>Pour les clients des secteurs de la santé et public, Dattivox fournit les informations techniques nécessaires à votre propre AIPD : flux de données, mesures de sécurité et sous-traitants ultérieurs.</p>
+    </section>
+
+    <section id="fr-ai-act">
+      <h2>Conformité à l'AI Act européen</h2>
+      <p class="section-sub">Le règlement européen sur l'intelligence artificielle (règlement (UE) 2024/1689) classe les systèmes d'IA par niveau de risque. Voici où se situe Dattivox.</p>
+
+      <h3>Classification du risque</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Réponse</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">S'agit-il d'une pratique interdite (art. 5) ?</th><td><strong>Non.</strong> Aucune manipulation, aucune notation sociale, aucune identification biométrique, aucune reconnaissance des émotions dans la voix.</td></tr>
+          <tr><th scope="row">S'agit-il d'un système à haut risque (annexe III) ?</th><td><strong>Non.</strong> L'assistant gère des tâches d'accueil (rendez-vous, informations, orientation des appels). Il ne décide pas de l'accès aux soins, aux prestations publiques, à l'emploi ou au crédit.</td></tr>
+          <tr><th scope="row">Est-il soumis à des obligations de transparence (art. 50) ?</th><td><strong>Oui.</strong> C'est un système d'IA qui dialogue directement avec des personnes : les appelants doivent savoir qu'ils parlent à une IA. Dattivox remplit cette obligation (voir ci-dessous).</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dattivox est un système d'IA à <strong>risque limité</strong>. Dattivox en est le <strong>fournisseur</strong> et votre organisation le <strong>déployeur</strong>.</p>
+
+      <h3>Transparence envers les appelants (art. 50)</h3>
+      <ul>
+        <li>L'assistant <strong>se présente comme un assistant IA</strong> (par exemple « Je suis l'assistant d'accueil IA de… »). C'est intégré au message d'accueil et à la description du rôle par défaut, dans les quatre langues (EN, FR, NL, DE).</li>
+        <li>L'appelant peut <strong>demander à parler à une personne</strong> à tout moment, et l'assistant transfère l'appel à votre équipe pendant les heures d'ouverture que vous avez définies.</li>
+      </ul>
+
+      <h3>Contrôle et supervision humaine</h3>
+      <p>L'IA n'agit pas librement. Vous gardez le contrôle :</p>
+      <ul>
+        <li><strong>Uniquement les actions autorisées.</strong> Vous concevez le parcours d'appel dans l'éditeur visuel Journey. L'assistant ne peut effectuer que les actions que vous autorisez pour chaque type de demande. Tout le reste est bloqué par la plateforme, quoi que l'IA « veuille » faire.</li>
+        <li><strong>Confirmation avant réservation.</strong> Avant qu'un rendez-vous soit réservé, un <strong>contrôle distinct et indépendant</strong> vérifie que l'appelant a réellement donné son accord. L'IA ne peut pas valider sa propre action.</li>
+        <li><strong>Transfert vers une personne.</strong> Les appelants qui ont besoin d'une personne sont transférés. Lors d'un transfert accompagné, l'assistant donne d'abord un bref résumé de l'appel à votre réceptionniste.</li>
+        <li><strong>Heures d'ouverture respectées.</strong> En dehors de vos heures d'ouverture, l'assistant ne promet pas de transferts impossibles. Il donne plutôt vos coordonnées ou invite l'appelant à rappeler.</li>
+        <li><strong>Tester avant la mise en service.</strong> Le simulateur d'appels intégré vous permet de tester votre parcours avec des appelants simulés avant qu'il ne serve de vrais patients ou citoyens.</li>
+        <li><strong>Traçabilité complète.</strong> Chaque appel est journalisé avec sa transcription, les actions effectuées et leurs résultats, pour que vous puissiez examiner et auditer le comportement de l'assistant.</li>
+      </ul>
+
+      <h3>Exactitude et robustesse (principes de l'art. 15)</h3>
+      <ul>
+        <li>L'assistant répond à partir de <strong>votre propre contenu</strong> (votre parcours d'appel et votre base de connaissances). Il a pour consigne de ne jamais inventer d'information, et il transfère l'appel lorsqu'il ne peut pas aider.</li>
+        <li>Chaque version est vérifiée par des tests automatisés et des évaluations de scénarios dans toutes les langues prises en charge avant sa mise en service.</li>
+        <li>Si un service d'IA d'appoint est brièvement indisponible, la plateforme adopte un comportement sûr (par exemple le transfert de l'appel) au lieu d'échouer en silence.</li>
+      </ul>
+
+      <h3>Modèles d'IA à usage général</h3>
+      <p>Les modèles de langage sous-jacents (Amazon Nova et Microsoft Azure OpenAI) sont des modèles d'IA à usage général. Leurs fournisseurs, Amazon et Microsoft, assument les obligations qui s'appliquent aux fournisseurs de ces modèles (art. 53). Dattivox s'appuie sur ces modèles et y ajoute ses propres contrôles.</p>
+
+      <h3>Maîtrise de l'IA (art. 4)</h3>
+      <p>Dattivox fournit une documentation utilisateur en quatre langues et un accompagnement de votre équipe au démarrage, pour que les personnes qui configurent et supervisent l'assistant comprennent ce qu'il peut faire et ce qu'il ne peut pas faire.</p>
+    </section>
+
+    <section id="fr-resp">
+      <h2>Vos responsabilités de responsable du traitement et de déployeur</h2>
+      <p class="section-sub">Certaines obligations restent du ressort de votre organisation. Dattivox vous aide pour chacune d'elles.</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Votre obligation</th><th scope="col">Comment Dattivox vous aide</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Informer les appelants du traitement (art. 13 RGPD)</th><td>Modèles de texte pour votre politique de confidentialité et pour un message facultatif en début d'appel</td></tr>
+          <tr><th scope="row">Choisir une base légale</th><td>Conseils pour les cas d'usage dans la santé (art. 9, par. 2, h) et le secteur public</td></tr>
+          <tr><th scope="row">Tenir un registre des traitements (art. 30)</th><td>Description des activités de traitement, des catégories de données et des sous-traitants ultérieurs</td></tr>
+          <tr><th scope="row">Réaliser une AIPD si nécessaire</th><td>Annexe technique avec flux de données et mesures de sécurité</td></tr>
+          <tr><th scope="row">Utiliser l'IA comme prévu et la superviser</th><td>Éditeur de parcours d'appel, simulateur, journaux et statistiques d'appels</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="fr-sub">
+      <h2>Sous-traitants ultérieurs</h2>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Sous-traitant ultérieur</th><th scope="col">Service</th><th scope="col">Lieu de traitement</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hébergement, base de données, stockage, modèles d'IA (Amazon Bedrock)</td><td>Francfort (DE), Stockholm (SE)</td></tr>
+          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>IA vocale pour les appels en néerlandais (Azure AI, EU Data Zone)</td><td>Union européenne</td></tr>
+        </tbody>
+      </table></div>
+      <p>Les intégrations facultatives que <strong>vous</strong> activez (par exemple votre logiciel de gestion de cabinet ou un outil de helpdesk) sont vos propres fournisseurs. Dattivox ne leur envoie que les données nécessaires à chaque action.</p>
+    </section>
+
+    <section id="fr-contact">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>Pour toute question sur la protection des données ou la conformité de l'IA, ou pour demander le contrat de sous-traitance ou l'annexe technique :</p>
+        <p><strong>Dattivox / Dattico</strong><br />Rue des Pères Blancs 4, 1040 Bruxelles</p>
+        <p>Contact protection des données :</p>
+        <a class="btn" href="mailto:privacy@dattico.com">privacy@dattico.com</a>
+      </div>
+    </section>
+
+    <p class="note">Cette page décrit la plateforme Dattivox en décembre 2026. Elle est fournie à titre d'information et ne remplace pas les conditions contractuelles du contrat de sous-traitance.</p>
+  </article>
+
+  <!-- ═════════════════════════════ NEDERLANDS ═════════════════════════════ -->
+  <article lang="nl" class="wrap" hidden>
+
+    <header class="hero">
+      <div>
+        <div class="eyebrow">AVG (GDPR) · Europese AI-verordening</div>
+        <h1>Zes beloften, <span>zwart op wit.</span></h1>
+      </div>
+      <p>Hoe Dattivox de gegevens van uw bellers beschermt. Elke belofte staat in de verwerkersovereenkomst die we met u ondertekenen.</p>
+    </header>
+
+    <ul class="promises">
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span class="p-tag">AVG hfst. V</span></div>
+        <h3>Uw gegevens blijven in Europa</h3>
+        <p>Verwerkt in Frankfurt en Stockholm, opgeslagen in Frankfurt. Alle AI draait in de EU.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-mic"/></svg></span><span class="p-tag">AVG art. 5</span></div>
+        <h3>Gesprekken worden nooit opgenomen</h3>
+        <p>Audio wordt live verwerkt en is daarna weg. Geen stemafdrukken, geen AI-training op uw gesprekken.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><span class="p-tag">AVG art. 32</span></div>
+        <h3>Versleuteld en gescheiden</h3>
+        <p>Uw eigen tabellen, nooit gedeeld. Het beschermingsniveau hangt af van uw gebruik, zie hieronder.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-bot"/></svg></span><span class="p-tag">AI-verordening art. 50</span></div>
+        <h3>Bellers weten dat het AI is</h3>
+        <p>De assistent zegt het bij de begroeting, in vier talen. Wie een mens wil spreken, hoeft het maar te vragen.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span class="p-tag">AI-verordening · menselijk toezicht</span></div>
+        <h3>Het doet alleen wat u toestaat</h3>
+        <p>Al het andere wordt geblokkeerd. Een aparte controle bevestigt dat de beller ja zei, voordat een afspraak wordt geboekt.</p>
+      </li>
+      <li class="promise">
+        <div class="p-top"><span class="p-icon"><svg aria-hidden="true"><use href="#i-bin"/></svg></span><span class="p-tag">AVG art. 17</span></div>
+        <h3>Gewist wanneer u dat wilt</h3>
+        <p>Transcripties gewist na de termijn die u kiest. Alle gegevens gewist als het contract afloopt.</p>
+      </li>
+    </ul>
+
+    <div class="block">
+      <div class="block-head">
+        <div class="eyebrow">Versleuteling volgens uw gebruik</div>
+        <span>Samen met u gekozen bij de installatie. Kan altijd worden verhoogd.</span>
+      </div>
+      <div class="scroll">
+        <table class="enc">
+          <thead>
+            <tr>
+              <th scope="col"><span hidden>Maatregel</span></th>
+              <th scope="col"><b>Standaard</b>Bedrijven, onthaal</th>
+              <th scope="col" class="hi"><b>Medisch</b>Klinieken, praktijken, therapeuten</th>
+              <th scope="col" class="hi"><b>Openbaar bestuur</b>Gemeenten, openbare diensten</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Opgeslagen gegevens versleuteld (AES-256)</th><td>Ja, sleutel beheerd door AWS</td><td class="hi"><strong>Ja, uw eigen sleutel</strong></td><td class="hi"><strong>Ja, uw eigen sleutel</strong></td></tr>
+            <tr><th scope="row">Continue back-ups (elk moment, laatste 35 dagen)</th><td class="no">Nee</td><td class="hi">Ja</td><td class="hi">Ja</td></tr>
+            <tr><th scope="row">Bescherming tegen per ongeluk wissen</th><td class="no">Nee</td><td class="hi">Ja</td><td class="hi">Ja</td></tr>
+            <tr><th scope="row">Bij het einde van het contract</th><td>Uw tabellen worden gewist</td><td class="hi">Sleutel vernietigd: elke kopie onleesbaar, ook de back-ups</td><td class="hi">Sleutel vernietigd: elke kopie onleesbaar, ook de back-ups</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lines">
+        <div><b>Gesprekken, per telefoonlijn</b><span class="sub">hangt af van uw provider</span></div>
+        <div><b class="req">Verplicht</b><span class="desc">Audio en signalering versleuteld, andere gesprekken geweigerd. Aangeraden voor zorg en overheid.</span></div>
+        <div><b>Toegestaan (standaard)</b><span class="desc">Versleuteld zodra uw provider het ondersteunt.</span></div>
+        <div><b class="no">Uit</b><span class="desc">Alleen voor providers die helemaal niet kunnen versleutelen.</span></div>
+      </div>
+    </div>
+
+    <div class="details-intro">
+      <h2>In detail</h2>
+      <p class="section-sub">Gegevensbescherming, transparantie over AI en Europese gegevenslocatie voor de Dattivox AI-spraakreceptionist.</p>
+      <p>Deze pagina legt uit hoe Dattivox voldoet aan twee EU-verordeningen. Beide gelden rechtstreeks in elke lidstaat:</p>
+      <ul>
+        <li>de <strong>Algemene Verordening Gegevensbescherming (AVG, GDPR)</strong>, Verordening (EU) 2016/679;</li>
+        <li>de <strong>verordening artificiële intelligentie (AI-verordening, AI Act)</strong>, Verordening (EU) 2024/1689.</li>
+      </ul>
+      <nav class="toc" aria-label="Inhoud">
+        <ol>
+          <li><a href="#nl-summary">Samenvatting</a></li>
+          <li><a href="#nl-how">Hoe het platform werkt</a></li>
+          <li><a href="#nl-residency">Locatie van de gegevens</a></li>
+          <li><a href="#nl-gdpr">Naleving van de AVG</a></li>
+          <li><a href="#nl-ai-act">Naleving van de AI-verordening</a></li>
+          <li><a href="#nl-resp">Uw verantwoordelijkheden</a></li>
+          <li><a href="#nl-sub">Subverwerkers</a></li>
+          <li><a href="#nl-contact">Contact</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <section id="nl-summary">
+      <h2>Samenvatting</h2>
+      <p>Dattivox is een AI-spraakreceptionist. Het beantwoordt uw telefoonlijn, helpt bellers een afspraak te maken, te verzetten of te annuleren, beantwoordt veelgestelde vragen en verbindt bellers door met uw medewerkers wanneer nodig.</p>
+      <p>Het platform is ontworpen voor organisaties die met gevoelige informatie werken, zoals medische praktijken, klinieken en openbare besturen. Drie principes staan centraal:</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Principe</th><th scope="col">Wat het voor u betekent</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Uw gegevens blijven in Europa</th><td>Gesprekken worden verwerkt en gegevens opgeslagen in Europese datacenters: Frankfurt (Duitsland) en Stockholm (Zweden).</td></tr>
+          <tr><th scope="row">AVG by design</th><td>Uw gegevens worden gescheiden gehouden van die van andere klanten, versleuteld, alleen bewaard zolang nodig, en kunnen volledig worden gewist. Dattivox treedt op als uw verwerker onder een verwerkersovereenkomst.</td></tr>
+          <tr><th scope="row">Transparante AI onder toezicht</th><td>Bellers horen dat ze met een AI-assistent spreken. De AI kan alleen de acties uitvoeren die u toestaat, vraagt de beller om bevestiging voordat er geboekt wordt, en een mens is altijd bereikbaar.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="nl-how">
+      <h2>Hoe het platform werkt</h2>
+      <p class="section-sub">De weg die een gesprek aflegt, en waar elke stap plaatsvindt.</p>
+      <div class="flow">
+        <div class="flow-step"><div class="label">Beller</div><p>Belt uw gewone telefoonnummer.</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-step"><div class="label">Uw telefooncentrale (PBX)</div><p>SIP-verbinding rechtstreeks naar Dattivox, met TLS- en SRTP-versleuteling beschikbaar (zie <a href="#nl-encryption">Versleuteling volgens gebruik</a>).</p></div>
+        <div class="flow-arrow" aria-hidden="true">↓</div>
+        <div class="flow-eu">
+          <div class="label">Dattivox · AWS Europa</div>
+          <div class="flow-step"><div class="label">Gespreksafhandeling · Frankfurt, Duitsland</div><p>Ontvangt het gesprek en streamt de audio in realtime. Past de regels toe die u instelt: toegestane acties, openingsuren.</p></div>
+          <div class="flow-step"><div class="label">Spraak-AI · Stockholm, Zweden</div><p>Amazon Nova Sonic begrijpt en spreekt Engels, Frans en Duits.</p></div>
+          <div class="flow-step"><div class="label">Opslag · Frankfurt, Duitsland</div><p>Transcripties en statistieken van gesprekken, in versleutelde tabellen die voor u gereserveerd zijn. Uw configuratie: gespreksverloop, instructies, openingsuren.</p></div>
+          <div class="flow-step"><div class="label">Beheerconsole · Frankfurt</div><p>Aanmelden verplicht.</p></div>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">↓<span>alleen voor acties die u inschakelt</span></div>
+        <div class="flow-step"><div class="label">Uw eigen systemen</div><p>Bijvoorbeeld uw praktijkbeheersoftware.</p></div>
+      </div>
+      <p><strong>Nederlandstalige gesprekken</strong> worden verwerkt door de spraak-AI-dienst van Microsoft Azure, ingezet in een <strong>EU Data Zone</strong>: Microsoft verwerkt de gegevens uitsluitend binnen de Europese Unie.</p>
+
+      <h3>Waar elk soort gegevens wordt verwerkt</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Gegevens</th><th scope="col">Waar verwerkt</th><th scope="col">Waar opgeslagen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audio van het gesprek (de stem van de beller)</th><td>Frankfurt en Stockholm, in realtime</td><td><strong>Niet opgenomen of opgeslagen</strong></td></tr>
+          <tr><th scope="row">Transcripties en samenvattingen van gesprekken</th><td>Frankfurt en Stockholm (AI)</td><td>Frankfurt, versleuteld</td></tr>
+          <tr><th scope="row">Afspraakgegevens</th><td>Frankfurt</td><td>In uw eigen praktijkbeheersoftware</td></tr>
+          <tr><th scope="row">Systeemlogs</th><td>Frankfurt</td><td>Frankfurt, telefoonnummers gemaskeerd, gewist na 30 dagen</td></tr>
+          <tr><th scope="row">Beheerdersaccounts en configuratie</th><td>Frankfurt</td><td>Frankfurt, versleuteld</td></tr>
+          <tr><th scope="row">AI voor Nederlandstalige gesprekken</th><td>Microsoft Azure, EU Data Zone</td><td>Niet opgeslagen door Microsoft</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="nl-residency">
+      <h2>Locatie van de gegevens: uw gegevens blijven in Europa</h2>
+      <ul>
+        <li><strong>Hosting.</strong> De volledige infrastructuur van Dattivox draait op Amazon Web Services in de regio <strong>Frankfurt (Duitsland)</strong>. De spraakverwerking door AI gebeurt in de regio <strong>Stockholm (Zweden)</strong>. Beide liggen in de Europese Unie.</li>
+        <li><strong>Uitsluitend Europese AI-modellen.</strong> Elk AI-model dat het platform gebruikt (het spraakmodel en de kleinere modellen die samenvattingen schrijven en toestemming controleren) draait in een EU-regio of via een <em>EU-only</em>-routeringsprofiel. Met zo'n profiel worden verzoeken uitsluitend vanuit Europese datacenters behandeld.</li>
+        <li><strong>Geen AI-training op uw gegevens.</strong> Amazon Bedrock en Microsoft Azure OpenAI gebruiken uw instructies, gesprekken of resultaten niet om hun modellen te trainen, en delen ze niet met de makers van de modellen.</li>
+        <li><strong>Geen externe telefoonprovider.</strong> In de standaardopstelling maakt uw telefooncentrale <strong>rechtstreeks</strong> verbinding met Dattivox. De audio passeert geen externe telefonieprovider.</li>
+        <li><strong>Een regio per klant, indien nodig.</strong> Moet uw organisatie haar gegevens in een specifieke EU-regio bewaren, dan kunnen uw tabellen daar worden geplaatst.</li>
+        <li><strong>Back-ups</strong> blijven in dezelfde Europese regio als de gegevens.</li>
+      </ul>
+      <div class="callout"><p><strong>Over Amerikaanse cloudproviders.</strong> AWS en Microsoft zijn Amerikaanse bedrijven. Gegevens worden uitsluitend in EU-regio's verwerkt en opgeslagen, en beide providers ondertekenen de standaardcontractbepalingen (SCC's) en zijn gecertificeerd onder het EU-VS Data Privacy Framework. Dat dekt het zeldzame geval van toegang op afstand door support. Gegevens van de zorg en het openbaar bestuur zijn bovendien versleuteld met een sleutel die voor uw organisatie gereserveerd is (zie <a href="#nl-encryption">Versleuteling volgens gebruik</a>).</p></div>
+    </section>
+
+    <section id="nl-gdpr">
+      <h2>Naleving van de AVG (GDPR)</h2>
+
+      <h3>Rollen</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Rol</th><th scope="col">Wie</th><th scope="col">Verantwoordelijkheid</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Verwerkingsverantwoordelijke</th><td>Uw organisatie</td><td>Beslist waarom en hoe gegevens van bellers worden verwerkt (bijvoorbeeld om afspraken te beheren)</td></tr>
+          <tr><th scope="row">Verwerker</th><td>Dattivox</td><td>Verwerkt gegevens van bellers uitsluitend volgens uw gedocumenteerde instructies, onder een verwerkersovereenkomst (art. 28 AVG)</td></tr>
+          <tr><th scope="row">Subverwerkers</th><td>Amazon Web Services (EU), Microsoft Azure (EU Data Zone, alleen Nederlandstalige gesprekken)</td><td>Hosting en AI-verwerking, elk onder hun eigen AVG-verwerkingsvoorwaarden</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dattivox ondertekent met elke klant een <strong>verwerkersovereenkomst (DPA)</strong>. De DPA vermeldt alle subverwerkers. We laten het u vooraf weten voordat we er een toevoegen of vervangen.</p>
+
+      <h3>Minimale gegevensverwerking en doelbinding (art. 5)</h3>
+      <ul>
+        <li><strong>Geen opnames van gesprekken.</strong> De audio van de beller wordt uitsluitend in realtime gestreamd en verwerkt. Ze wordt nooit bewaard.</li>
+        <li><strong>Alleen wat het gesprek nodig heeft.</strong> De assistent vraagt alleen de gegevens die uw gespreksverloop nodig heeft (bijvoorbeeld een naam en geboortedatum om een patiëntendossier te vinden).</li>
+        <li><strong>Gemaskeerde logs.</strong> Technische logs maskeren telefoonnummers en andere persoonsgegevens (bijvoorbeeld <code>+32*****000</code>) en worden na <strong>30 dagen</strong> automatisch gewist.</li>
+        <li><strong>Geen marketing en geen profilering.</strong> Gegevens van bellers worden alleen gebruikt om het gesprek af te handelen en u statistieken te geven. Ze worden nooit verkocht, nooit gebruikt voor reclame en nooit gebruikt om AI-modellen te trainen.</li>
+        <li><strong>Geen stembiometrie.</strong> Stemmen worden niet gebruikt om personen te identificeren. Er worden geen stemafdrukken gemaakt.</li>
+      </ul>
+
+      <h3 id="nl-security">Beveiliging van de verwerking (art. 32)</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Maatregel</th><th scope="col">Toelichting</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gescheiden gegevens per klant</th><td>Elke klant krijgt <strong>eigen databasetabellen</strong>. Klanten delen geen tabel, dus gegevens kunnen niet van de ene klant naar de andere overgaan.</td></tr>
+          <tr><th scope="row">Versleuteling in rust</th><td>Alle gegevens zijn versleuteld. Klanten in de zorg en het openbaar bestuur krijgen hun <strong>eigen versleutelingssleutel</strong>, die alleen voor hun gegevens wordt gebruikt (zie <a href="#nl-encryption">Versleuteling volgens gebruik</a>).</td></tr>
+          <tr><th scope="row">Versleuteling tijdens transport</th><td>Alle web- en dienstverbindingen gebruiken TLS. Gesprekken kunnen versleutelde signalering (SIP over TLS) en versleutelde audio (SRTP) gebruiken, en we kunnen versleutelde audio verplicht maken voor uw lijn (zie <a href="#nl-encryption">Versleuteling volgens gebruik</a>).</td></tr>
+          <tr><th scope="row">Toegangsbeheer</th><td>De beheerconsole vereist een persoonlijke login. Accounts worden alleen door een beheerder aangemaakt (er is geen publieke registratie). Elke gebruiker ziet alleen de gegevens van zijn eigen organisatie.</td></tr>
+          <tr><th scope="row">Beheer van geheimen</th><td>Wachtwoorden van uw gekoppelde systemen (bijvoorbeeld uw praktijksoftware) worden bewaard in een aparte versleutelde kluis, afzonderlijk per klant. Medewerkers zien ze nooit.</td></tr>
+          <tr><th scope="row">Privénetwerk</th><td>Interne diensten draaien in een privénetwerk dat niet bereikbaar is vanaf het internet.</td></tr>
+          <tr><th scope="row">Back-ups en herstel</th><td>Klanten in de zorg en het openbaar bestuur krijgen continue back-ups (herstel naar elk tijdstip) en bescherming tegen per ongeluk wissen.</td></tr>
+          <tr><th scope="row">Monitoring</th><td>Gesprekken worden gemonitord op fouten en ongewoon gedrag, met automatische waarschuwingen.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="nl-encryption">Versleuteling volgens gebruik</h3>
+      <p>Wanneer we uw organisatie op Dattivox instellen, kiezen we samen met u haar <strong>gegevensclassificatie</strong>. Die classificatie bepaalt hoe uw opgeslagen gegevens beschermd worden.</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col"><span hidden>Maatregel</span></th><th scope="col">Standaard</th><th scope="col">Medisch</th><th scope="col">Openbaar bestuur</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Typische klanten</th><td>Bedrijven, algemeen onthaal</td><td>Klinieken, tandarts- en medische praktijken, therapeuten</td><td>Gemeenten, openbare diensten</td></tr>
+          <tr><th scope="row">Versleuteling in rust</th><td>Ja, AES-256 met een sleutel beheerd door AWS</td><td>Ja, AES-256 met een <strong>sleutel die alleen voor uw organisatie dient</strong> (AWS KMS)</td><td>Ja, AES-256 met een <strong>sleutel die alleen voor uw organisatie dient</strong> (AWS KMS)</td></tr>
+          <tr><th scope="row">Continue back-ups (herstel naar elk tijdstip in de laatste 35 dagen)</th><td>Nee</td><td>Ja</td><td>Ja</td></tr>
+          <tr><th scope="row">Bescherming tegen per ongeluk wissen</th><td>Nee</td><td>Ja</td><td>Ja</td></tr>
+          <tr><th scope="row">Wissen bij het einde van het contract</th><td>Uw tabellen worden gewist</td><td><strong>Crypto-shredding</strong>: we wissen uw sleutel, waardoor al uw gegevens, ook de back-ups, definitief onleesbaar worden</td><td><strong>Crypto-shredding</strong>, zoals bij Medisch</td></tr>
+        </tbody>
+      </table></div>
+      <p>De classificatie kan op elk moment worden verhoogd, bijvoorbeeld van Standaard naar Medisch. Een verlaging verwijdert nooit back-ups of bescherming tegen wissen die al ingesteld zijn.</p>
+      <p>De <strong>versleuteling van gesprekken (tijdens transport)</strong> wordt per telefoonlijn ingesteld, omdat ze afhangt van wat uw telefoonprovider ondersteunt, niet van het soort gegevens:</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Versleutelingsniveau van gesprekken</th><th scope="col">Wat het betekent</th><th scope="col">Wanneer gebruiken</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Verplicht</th><td>De signalering is versleuteld (SIP over TLS) en de audio is versleuteld (SRTP). Onversleutelde gesprekken worden geweigerd.</td><td>Aanbevolen voor zorg en openbaar bestuur, zodra we bevestigd hebben dat uw provider het ondersteunt</td></tr>
+          <tr><th scope="row">Toegestaan (standaard)</th><td>De audio wordt versleuteld zodra uw provider het ondersteunt. Zo niet, dan gaat het gesprek toch door, zonder versleuteling.</td><td>Tijdens de installatie, of zolang de ondersteuning door de provider niet bevestigd is</td></tr>
+          <tr><th scope="row">Uit</th><td>Geen versleuteling van gesprekken</td><td>Alleen voor providers die helemaal geen versleuteling aankunnen</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Voor elke klant, ongeacht de classificatie:</strong></p>
+      <ul>
+        <li>webverkeer, de beheerconsole en verbindingen tussen onze diensten gebruiken TLS;</li>
+        <li>het wachtwoord van uw telefoonlijn wordt door het platform gegenereerd, één keer aan u getoond en alleen versleuteld bewaard;</li>
+        <li>wachtwoorden van de systemen die u koppelt (bijvoorbeeld uw praktijksoftware) worden bewaard in een versleutelde kluis, één per klant, en worden na invoer nooit meer getoond.</li>
+      </ul>
+
+      <h3>Rechten van betrokkenen (art. 15 tot 22)</h3>
+      <p>Dattivox helpt u verzoeken van bellers te beantwoorden:</p>
+      <ul>
+        <li><strong>Inzage en overdraagbaarheid.</strong> Transcripties en gespreksgegevens kunnen op verzoek worden geëxporteerd.</li>
+        <li><strong>Rectificatie.</strong> Afspraakgegevens staan in uw eigen praktijksoftware, waar u ze zoals gewoonlijk corrigeert.</li>
+        <li><strong>Wissen ('recht op vergetelheid').</strong> Afzonderlijke gegevens kunnen worden gewist. Bij het einde van een contract worden al uw gegevens gewist. Voor klanten in de zorg en het openbaar bestuur gebeurt dat door <strong>uw eigen versleutelingssleutel te wissen</strong> (<em>crypto-shredding</em>, zie <a href="#nl-encryption">Versleuteling volgens gebruik</a>), waardoor elke kopie definitief onleesbaar wordt, ook de back-ups.</li>
+        <li><strong>Geen geautomatiseerde besluiten met rechtsgevolgen (art. 22).</strong> De assistent behandelt alleen administratieve taken: afspraken, informatie, doorverbinden. Het neemt geen besluit met rechtsgevolgen of een vergelijkbaar aanzienlijk effect voor een beller, en geeft nooit medisch advies.</li>
+      </ul>
+
+      <h3>Bewaartermijnen (art. 5, lid 1, e)</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Gegevens</th><th scope="col">Standaard bewaartermijn</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Audio van gesprekken</th><td>Niet opgeslagen</td></tr>
+          <tr><th scope="row">Systeemlogs</th><td>30 dagen</td></tr>
+          <tr><th scope="row">Transcripties en statistieken</th><td>Door u bepaald (automatisch gewist na de termijn die u kiest)</td></tr>
+          <tr><th scope="row">Configuratie</th><td>Zolang het contract loopt</td></tr>
+        </tbody>
+      </table></div>
+      <p>Bij het einde van het contract worden de gegevens gewist of teruggegeven, naar uw keuze. Het wissen wordt schriftelijk bevestigd.</p>
+
+      <h3>Gezondheidsgegevens (art. 9)</h3>
+      <p>Wanneer bellers vertellen waarom ze bellen (bijvoorbeeld de reden voor een afspraak bij de tandarts), kan dat een gezondheidsgegeven zijn. Voor klanten in de zorg:</p>
+      <ul>
+        <li>is de rechtsgrond van de verwerkingsverantwoordelijke meestal <strong>art. 9, lid 2, h)</strong> (verstrekken van gezondheidszorg);</li>
+        <li>richt Dattivox uw organisatie in met de classificatie <strong>Medisch</strong>: een eigen versleutelingssleutel, continue back-ups en bescherming tegen wissen (zie <a href="#nl-encryption">Versleuteling volgens gebruik</a>);</li>
+        <li>raden we <strong>verplichte</strong> versleuteling van gesprekken aan zodra uw provider bevestigd is;</li>
+        <li>verzamelt de assistent alleen wat nodig is om de afspraak te boeken.</li>
+      </ul>
+
+      <h3>Melding van datalekken (art. 33)</h3>
+      <p>Bij een inbreuk in verband met persoonsgegevens brengt Dattivox u <strong>zonder onredelijke vertraging</strong> op de hoogte, zodat u de termijn van 72 uur kunt halen om uw toezichthoudende autoriteit te informeren. De melding bevat alle gegevens die we op dat moment hebben.</p>
+
+      <h3>Gegevensbeschermingseffectbeoordeling (art. 35)</h3>
+      <p>Voor klanten in de zorg en de publieke sector levert Dattivox de technische informatie die u nodig hebt voor uw eigen DPIA: gegevensstromen, beveiligingsmaatregelen en subverwerkers.</p>
+    </section>
+
+    <section id="nl-ai-act">
+      <h2>Naleving van de Europese AI-verordening</h2>
+      <p class="section-sub">De Europese AI-verordening (Verordening (EU) 2024/1689) deelt AI-systemen in volgens hun risiconiveau. Zo past Dattivox daarin.</p>
+
+      <h3>Risico-indeling</h3>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Vraag</th><th scope="col">Antwoord</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Is het een verboden praktijk (art. 5)?</th><td><strong>Nee.</strong> Geen manipulatie, geen sociale scoring, geen biometrische identificatie, geen emotieherkenning op basis van de stem.</td></tr>
+          <tr><th scope="row">Is het een systeem met een hoog risico (bijlage III)?</th><td><strong>Nee.</strong> De assistent behandelt onthaaltaken (afspraken, informatie, doorverbinden). Het beslist niet over toegang tot zorg, overheidsuitkeringen, werk of krediet.</td></tr>
+          <tr><th scope="row">Gelden er transparantieverplichtingen (art. 50)?</th><td><strong>Ja.</strong> Het is een AI-systeem dat rechtstreeks met mensen praat, dus bellers moeten weten dat ze met AI spreken. Dattivox voldoet aan die verplichting (zie hieronder).</td></tr>
+        </tbody>
+      </table></div>
+      <p>Dattivox is een AI-systeem met een <strong>beperkt risico</strong>. Dattivox is de <strong>aanbieder</strong> van het systeem en uw organisatie is de <strong>gebruiksverantwoordelijke</strong>.</p>
+
+      <h3>Transparantie tegenover bellers (art. 50)</h3>
+      <ul>
+        <li>De assistent <strong>stelt zich voor als AI-assistent</strong> (bijvoorbeeld "Ik ben de AI-onthaalassistent van…"). Dat zit standaard in de begroeting en de rolbeschrijving, in alle vier de talen (EN, FR, NL, DE).</li>
+        <li>Bellers kunnen op elk moment <strong>vragen om een medewerker</strong>, en de assistent verbindt het gesprek door naar uw team binnen de openingsuren die u instelt.</li>
+      </ul>
+
+      <h3>Menselijk toezicht en controle</h3>
+      <p>De AI handelt niet vrij. U houdt de controle:</p>
+      <ul>
+        <li><strong>Alleen toegestane acties.</strong> U ontwerpt het gespreksverloop in de visuele Journey-editor. De assistent kan alleen de acties uitvoeren die u per type verzoek toestaat. Al het andere wordt door het platform geblokkeerd, wat de AI ook 'wil' doen.</li>
+        <li><strong>Bevestiging voor het boeken.</strong> Voordat een afspraak wordt geboekt, bevestigt een <strong>aparte, onafhankelijke controle</strong> dat de beller echt akkoord ging. De AI kan haar eigen actie niet goedkeuren.</li>
+        <li><strong>Doorverbinden naar een mens.</strong> Bellers die een medewerker nodig hebben, worden doorverbonden. Bij een begeleide doorverbinding geeft de assistent uw receptionist eerst een korte samenvatting van het gesprek.</li>
+        <li><strong>Openingsuren worden gerespecteerd.</strong> Buiten uw openingsuren belooft de assistent geen doorverbinding die niet kan. In plaats daarvan geeft het uw contactgegevens of vraagt het de beller later terug te bellen.</li>
+        <li><strong>Testen voor de livegang.</strong> Met de ingebouwde gesprekssimulator test u uw gespreksverloop met gesimuleerde bellers, voordat echte patiënten of burgers bellen.</li>
+        <li><strong>Volledige traceerbaarheid.</strong> Elk gesprek wordt gelogd met de transcriptie, de uitgevoerde acties en hun resultaat, zodat u het gedrag van de assistent kunt nakijken en auditen.</li>
+      </ul>
+
+      <h3>Nauwkeurigheid en robuustheid (principes van art. 15)</h3>
+      <ul>
+        <li>De assistent antwoordt op basis van <strong>uw eigen inhoud</strong> (uw gespreksverloop en kennisbank). Het krijgt de opdracht nooit informatie te verzinnen, en verbindt de beller door wanneer het niet kan helpen.</li>
+        <li>Elke release wordt vóór de livegang gecontroleerd met geautomatiseerde tests en scenario-evaluaties in alle ondersteunde talen.</li>
+        <li>Als een ondersteunende AI-dienst even niet beschikbaar is, valt het platform terug op veilig gedrag (bijvoorbeeld het gesprek doorverbinden) in plaats van stilzwijgend te falen.</li>
+      </ul>
+
+      <h3>AI-modellen voor algemene doeleinden</h3>
+      <p>De onderliggende taalmodellen (Amazon Nova en Microsoft Azure OpenAI) zijn AI-modellen voor algemene doeleinden. Hun aanbieders, Amazon en Microsoft, nemen de verplichtingen op zich die voor aanbieders van zulke modellen gelden (art. 53). Dattivox bouwt op deze modellen en voegt er eigen controles aan toe.</p>
+
+      <h3>AI-geletterdheid (art. 4)</h3>
+      <p>Dattivox levert gebruikersdocumentatie in vier talen en een opstartbegeleiding voor uw team, zodat de mensen die de assistent instellen en opvolgen begrijpen wat het wel en niet kan.</p>
+    </section>
+
+    <section id="nl-resp">
+      <h2>Uw verantwoordelijkheden als verwerkingsverantwoordelijke en gebruiksverantwoordelijke</h2>
+      <p class="section-sub">Sommige verplichtingen blijven bij uw organisatie. Dattivox helpt u bij elk ervan.</p>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Uw verplichting</th><th scope="col">Hoe Dattivox helpt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bellers informeren over de verwerking (art. 13 AVG)</th><td>Modelteksten voor uw privacyverklaring en voor een optionele melding bij het begin van het gesprek</td></tr>
+          <tr><th scope="row">Een rechtsgrond kiezen</th><td>Advies voor toepassingen in de zorg (art. 9, lid 2, h) en de publieke sector</td></tr>
+          <tr><th scope="row">Een verwerkingsregister bijhouden (art. 30)</th><td>Beschrijving van de verwerkingsactiviteiten, gegevenscategorieën en subverwerkers</td></tr>
+          <tr><th scope="row">Waar nodig een DPIA uitvoeren</th><td>Technische bijlage met gegevensstromen en beveiligingsmaatregelen</td></tr>
+          <tr><th scope="row">De AI gebruiken zoals bedoeld en erop toezien</th><td>Editor voor het gespreksverloop, simulator, gesprekslogs en statistieken</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="nl-sub">
+      <h2>Subverwerkers</h2>
+      <div class="shell"><table>
+        <thead><tr><th scope="col">Subverwerker</th><th scope="col">Dienst</th><th scope="col">Locatie van de verwerking</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hosting, database, opslag, AI-modellen (Amazon Bedrock)</td><td>Frankfurt (DE), Stockholm (SE)</td></tr>
+          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>Spraak-AI voor Nederlandstalige gesprekken (Azure AI, EU Data Zone)</td><td>Europese Unie</td></tr>
+        </tbody>
+      </table></div>
+      <p>Optionele koppelingen die <strong>u</strong> inschakelt (bijvoorbeeld uw praktijkbeheersoftware of een helpdesktool) zijn uw eigen leveranciers. Dattivox stuurt hen alleen de gegevens die elke actie nodig heeft.</p>
+    </section>
+
+    <section id="nl-contact">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>Voor vragen over gegevensbescherming of AI-naleving, of om de verwerkersovereenkomst of de technische bijlage aan te vragen:</p>
+        <p><strong>Dattivox / Dattico</strong><br />Rue des Pères Blancs 4, 1040 Bruxelles</p>
+        <p>Contactpunt gegevensbescherming:</p>
+        <a class="btn" href="mailto:privacy@dattico.com">privacy@dattico.com</a>
+      </div>
+    </section>
+
+    <p class="note">Deze pagina beschrijft het Dattivox-platform zoals in december 2026. Ze dient ter informatie en vervangt de contractuele voorwaarden van de verwerkersovereenkomst niet.</p>
+  </article>
+
+  <footer data-t="footer">Dattivox &middot; by Dattico</footer>
+
+<script>
+  (function () {
+    var LANGS = ['en', 'fr', 'nl'];
+    var KEY = 'dattivox-language'; // same key as the homepage (src/hooks/useTranslation.js)
+    var T = {
+      en: { title: 'Privacy, GDPR and EU AI Act · Dattivox', back: '← Back to dattivox.com', footer: 'Dattivox · by Dattico', group: 'Language',
+            desc: 'How Dattivox protects caller data: EU-only hosting in Frankfurt and Stockholm, GDPR by design, no call recordings, and transparent, supervised AI under the EU AI Act.' },
+      fr: { title: 'Confidentialité, RGPD et AI Act · Dattivox', back: '← Retour à dattivox.com', footer: 'Dattivox · par Dattico', group: 'Langue',
+            desc: "Comment Dattivox protège les données des appelants : hébergement uniquement dans l'UE (Francfort et Stockholm), RGPD dès la conception, aucun enregistrement d'appel, IA transparente et supervisée selon l'AI Act." },
+      nl: { title: 'Privacy, AVG en AI-verordening · Dattivox', back: '← Terug naar dattivox.com', footer: 'Dattivox · door Dattico', group: 'Taal',
+            desc: 'Hoe Dattivox de gegevens van bellers beschermt: hosting uitsluitend in de EU (Frankfurt en Stockholm), AVG by design, geen gespreksopnames, en transparante AI onder menselijk toezicht volgens de AI-verordening.' }
+    };
+
+    function initial() {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (LANGS.indexOf(q) > -1) return q;
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      if (LANGS.indexOf(saved) > -1) return saved;
+      var b = (navigator.language || '').slice(0, 2).toLowerCase();
+      return LANGS.indexOf(b) > -1 ? b : 'en';
+    }
+
+    function apply(lang) {
+      document.querySelectorAll('article[lang]').forEach(function (a) { a.hidden = a.lang !== lang; });
+      document.documentElement.lang = lang;
+      document.title = T[lang].title;
+      document.querySelector('meta[name="description"]').setAttribute('content', T[lang].desc);
+      document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
+      document.querySelector('.langs').setAttribute('aria-label', T[lang].group);
+      document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    }
+
+    document.querySelectorAll('.langs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-lang');
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        apply(lang);
+      });
+    });
+
+    apply(initial());
+  })();
+</script>
+</body>
+</html>

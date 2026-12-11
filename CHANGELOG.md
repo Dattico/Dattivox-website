@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Footer "Privacy Policy" link (`/privacy`) returned a 404 on dattivox.com: there was no page behind it. Added a static privacy, GDPR and EU AI Act page at `public/privacy/index.html` (same approach and styling as `/pricing`), based on the "Dattivox: GDPR and EU AI Act Compliance" document (Dec 2026), and listed it in `public/sitemap.xml`.
+
 ### Changed
 - Hero: removed the "Call Dattivox" and "See how it works" buttons; the red phone itself is now the call button, rests closer under the subhead and pulses a soft halo while waiting (`src/components/hero/CinematicHero.{jsx,css}`).
 - Hero: redrew the placeholder handset as a classic receiver (slim handle, perforated ear/mouthpiece, satin finish); the coil now leaves from the mouthpiece (`src/components/hero/telephone.js`).
