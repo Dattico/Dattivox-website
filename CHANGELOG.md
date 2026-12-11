@@ -3,7 +3,10 @@
 ## [Unreleased]
 
 ### Fixed
-- Footer "Privacy Policy" link (`/privacy`) returned a 404 on dattivox.com: there was no page behind it. Added a static privacy, GDPR and EU AI Act page at `public/privacy/index.html` (same approach and styling as `/pricing`), based on the "Dattivox: GDPR and EU AI Act Compliance" document (Dec 2026), and listed it in `public/sitemap.xml`.
+- Footer "Privacy Policy" link (`/privacy`) returned a 404 on dattivox.com: there was no page behind it. Added a static privacy, GDPR and AI Act page at `public/privacy/index.html` (served like `/pricing`) and listed it in `public/sitemap.xml`.
+
+### Added
+- `/privacy` in English, French and Dutch. It uses the full text of "Dattivox: GDPR and AI Act Compliance" (Dec 2026), including 4.4 "Encryption by use case". The layout follows option B ("Six promises") of the proposal compliance page. Contact: privacy@dattico.com. The language follows the homepage choice (`dattivox-language` in localStorage), then `?lang=`, then the browser language; the EN/FR/NL switcher saves the choice. Without JavaScript the page shows English.
 
 ### Changed
 - Hero: removed the "Call Dattivox" and "See how it works" buttons; the red phone itself is now the call button, rests closer under the subhead and pulses a soft halo while waiting (`src/components/hero/CinematicHero.{jsx,css}`).
