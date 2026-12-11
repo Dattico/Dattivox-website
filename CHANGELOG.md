@@ -7,6 +7,9 @@
 
 ### Added
 - `/privacy` in English, French and Dutch. It uses the full text of "Dattivox: GDPR and AI Act Compliance" (Dec 2026), including 4.4 "Encryption by use case". The layout follows option B ("Six promises") of the proposal compliance page. Contact: privacy@dattico.com. The language follows the homepage choice (`dattivox-language` in localStorage), then `?lang=`, then the browser language; the EN/FR/NL switcher saves the choice. Without JavaScript the page shows English.
+- `/privacy` wording: the platform now speaks of "our voice-to-voice models" (Amazon Nova and Azure OpenAI are still named as the underlying general-purpose models and sub-processors), and "Dutch" calls are now "Flemish" calls, in EN/FR/NL.
+- `/privacy`: "Which AI models does Dattivox use?" box in the AI Act section (EN/FR/NL), listed in the contents, because customers keep asking. A link such as `/privacy#fr-models` opens the page in that language at the box.
+- `/privacy`: answer to "Is it your own model, or an outside AI service?" in the models box (EN/FR/NL), plus a link to it right under the six promises. The Flemish model is now described as voice-to-voice too.
 
 ### Changed
 - Hero: removed the "Call Dattivox" and "See how it works" buttons; the red phone itself is now the call button, rests closer under the subhead and pulses a soft halo while waiting (`src/components/hero/CinematicHero.{jsx,css}`).

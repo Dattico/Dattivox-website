@@ -162,6 +162,8 @@
   .contact a.btn:hover { background: var(--hi); }
   .contact a.btn:focus-visible { outline-color: var(--white); }
 
+  .more { margin: 18px 0 0; font-size: 0.92rem; font-weight: 600; }
+  .callout .q2 { margin-top: 20px; }
   .note { color: var(--meta); font-size: 0.85rem; font-weight: 500; margin-top: 32px; text-align: center; }
   footer { margin-top: 56px; padding: 28px 0; border-top: 1px solid var(--line); text-align: center; color: var(--meta); font-size: 0.8rem; font-weight: 500; }
 </style>
@@ -236,6 +238,8 @@
       </li>
     </ul>
 
+    <p class="more"><a href="#en-models">Our own models, or an outside AI service? How we run them →</a></p>
+
     <div class="block">
       <div class="block-head">
         <div class="eyebrow">Encryption, set by your use case</div>
@@ -282,6 +286,7 @@
           <li><a href="#en-residency">Data residency</a></li>
           <li><a href="#en-gdpr">GDPR compliance</a></li>
           <li><a href="#en-ai-act">AI Act compliance</a></li>
+          <li><a href="#en-models">Which AI models we use, and who runs them</a></li>
           <li><a href="#en-resp">Your responsibilities</a></li>
           <li><a href="#en-sub">Sub-processors</a></li>
           <li><a href="#en-contact">Contact</a></li>
@@ -314,14 +319,14 @@
         <div class="flow-eu">
           <div class="label">Dattivox · AWS Europe</div>
           <div class="flow-step"><div class="label">Call handling · Frankfurt, Germany</div><p>Receives the call and streams audio in real time. Enforces the rules you set: allowed actions, opening hours.</p></div>
-          <div class="flow-step"><div class="label">Voice AI · Stockholm, Sweden</div><p>Amazon Nova Sonic understands and speaks English, French and German.</p></div>
+          <div class="flow-step"><div class="label">Dattivox voice-to-voice models · Stockholm, Sweden</div><p>Our voice-to-voice models listen to the caller and answer in natural speech, in English, French and German.</p></div>
           <div class="flow-step"><div class="label">Storage · Frankfurt, Germany</div><p>Call transcripts and statistics, in encrypted tables reserved for you. Your configuration: call flows, prompts, opening hours.</p></div>
           <div class="flow-step"><div class="label">Admin console · Frankfurt</div><p>Sign-in required.</p></div>
         </div>
         <div class="flow-arrow" aria-hidden="true">↓<span>only for actions you enable</span></div>
         <div class="flow-step"><div class="label">Your own systems</div><p>For example your practice management software.</p></div>
       </div>
-      <p><strong>Dutch-language calls</strong> are handled by Microsoft Azure's speech AI service, deployed in an <strong>EU Data Zone</strong>: Microsoft processes the data inside the European Union only.</p>
+      <p><strong>Flemish calls</strong> run on our voice-to-voice model hosted on Microsoft Azure, in an <strong>EU Data Zone</strong>: Microsoft processes the data inside the European Union only.</p>
 
       <h3>Where each kind of data is processed</h3>
       <div class="shell"><table>
@@ -332,7 +337,7 @@
           <tr><th scope="row">Appointment details</th><td>Frankfurt</td><td>In your own practice management system</td></tr>
           <tr><th scope="row">System logs</th><td>Frankfurt</td><td>Frankfurt, phone numbers masked, deleted after 30 days</td></tr>
           <tr><th scope="row">Admin accounts and configuration</th><td>Frankfurt</td><td>Frankfurt, encrypted</td></tr>
-          <tr><th scope="row">Dutch-language call AI</th><td>Microsoft Azure, EU Data Zone</td><td>Not stored by Microsoft</td></tr>
+          <tr><th scope="row">Voice-to-voice model for Flemish calls</th><td>Microsoft Azure, EU Data Zone</td><td>Not stored by Microsoft</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -341,8 +346,8 @@
       <h2>Data residency: your data stays in Europe</h2>
       <ul>
         <li><strong>Hosting.</strong> All Dattivox infrastructure runs on Amazon Web Services in the <strong>Frankfurt (Germany)</strong> region. AI voice processing runs in the <strong>Stockholm (Sweden)</strong> region. Both are in the European Union.</li>
-        <li><strong>EU-only AI models.</strong> Every AI model the platform calls (the voice model and the smaller models that write summaries and check consent) runs in an EU region or through an <em>EU-only</em> routing profile. With such a profile, requests are only served from European data centres.</li>
-        <li><strong>No AI training on your data.</strong> Amazon Bedrock and Microsoft Azure OpenAI do not use your prompts, conversations or outputs to train their models, and do not share them with the model makers.</li>
+        <li><strong>EU-only AI models.</strong> Every AI model the platform calls (our voice-to-voice models and the smaller models that write summaries and check consent) runs in an EU region or through an <em>EU-only</em> routing profile. With such a profile, requests are only served from European data centres.</li>
+        <li><strong>No AI training on your data.</strong> The cloud platforms that run our models, Amazon Bedrock and Microsoft Azure, do not use your prompts, conversations or outputs to train models, and do not share them with the model makers.</li>
         <li><strong>No third-party phone carrier.</strong> On the standard setup, your phone system connects <strong>directly</strong> to Dattivox. Call audio does not pass through an outside telephony provider.</li>
         <li><strong>A region for each customer, if needed.</strong> If your organisation needs data kept in a specific EU region, your tables can be placed there.</li>
         <li><strong>Backups</strong> stay in the same European region as the data.</li>
@@ -359,7 +364,7 @@
         <tbody>
           <tr><th scope="row">Controller</th><td>Your organisation</td><td>Decides why and how caller data is processed (for example to manage appointments)</td></tr>
           <tr><th scope="row">Processor</th><td>Dattivox</td><td>Processes caller data only on your documented instructions, under a Data Processing Agreement (Art. 28 GDPR)</td></tr>
-          <tr><th scope="row">Sub-processors</th><td>Amazon Web Services (EU), Microsoft Azure (EU Data Zone, Dutch calls only)</td><td>Hosting and AI processing, each under its own GDPR data processing terms</td></tr>
+          <tr><th scope="row">Sub-processors</th><td>Amazon Web Services (EU), Microsoft Azure (EU Data Zone, Flemish calls only)</td><td>Hosting and AI processing, each under its own GDPR data processing terms</td></tr>
         </tbody>
       </table></div>
       <p>Dattivox signs a <strong>Data Processing Agreement (DPA)</strong> with every customer. The DPA lists all sub-processors. We tell you in advance before we add or replace one.</p>
@@ -494,7 +499,26 @@
       </ul>
 
       <h3>General-purpose AI models</h3>
-      <p>The underlying language models (Amazon Nova and Microsoft Azure OpenAI) are general-purpose AI models. Their providers, Amazon and Microsoft, handle the obligations that apply to general-purpose AI model providers (Art. 53). Dattivox builds on these models and adds its own controls on top.</p>
+      <p>Dattivox's voice-to-voice models are built on general-purpose AI models from Amazon (Amazon Nova) and Microsoft (Azure OpenAI). As the providers of those models, Amazon and Microsoft handle the obligations that apply to general-purpose AI model providers (Art. 53). Dattivox builds on these models and adds its own controls on top.</p>
+
+      <div class="callout" id="en-models">
+        <p><strong>Which AI models does Dattivox use?</strong></p>
+        <ul>
+          <li><strong>English, French and German calls:</strong> Amazon Nova Sonic, a voice-to-voice model, through Amazon Bedrock in Stockholm (eu-north-1).</li>
+          <li><strong>Flemish calls:</strong> a voice-to-voice model through Microsoft Azure OpenAI, in an EU Data Zone.</li>
+          <li><strong>Summaries and consent checks:</strong> smaller language models, run in an EU region or through an EU-only routing profile.</li>
+        </ul>
+        <p>We choose and configure these models, and add our own controls on top. The models can change as better ones become available; if a change means a new sub-processor, we tell you in advance.</p>
+        <p class="q2"><strong>Is it your own model, or an outside AI service?</strong></p>
+        <p>We don't train base models from scratch. We choose leading voice-to-voice models, configure them for your calls and run them under our own controls. What that means for your data:</p>
+        <ul>
+          <li><strong>Private, not public.</strong> The models run as enterprise services inside our own AWS and Microsoft cloud accounts, in EU regions. Your calls never go to ChatGPT or any public AI app.</li>
+          <li><strong>The model makers never see your data.</strong> Amazon and Microsoft host the models themselves. OpenAI has no access to calls handled through Azure OpenAI.</li>
+          <li><strong>Nothing kept, nothing learned.</strong> The providers don't keep your calls, don't use them to train models, and don't share them.</li>
+          <li><strong>No one else in between.</strong> AWS and Microsoft are our listed sub-processors. No other AI company receives your data.</li>
+          <li><strong>Dattivox does the rest.</strong> Your call flow, the actions you allow, the separate check before a booking, transfers to your team and opening hours all come from Dattivox, not from the model.</li>
+        </ul>
+      </div>
 
       <h3>AI literacy (Art. 4)</h3>
       <p>Dattivox provides user documentation in four languages, and onboarding for your staff, so the people who set up and supervise the assistant understand what it can and cannot do.</p>
@@ -520,8 +544,8 @@
       <div class="shell"><table>
         <thead><tr><th scope="col">Sub-processor</th><th scope="col">Service</th><th scope="col">Location of processing</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hosting, database, storage, AI models (Amazon Bedrock)</td><td>Frankfurt (DE), Stockholm (SE)</td></tr>
-          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>Speech AI for Dutch-language calls (Azure AI, EU Data Zone)</td><td>European Union</td></tr>
+          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hosting, database, storage, and the infrastructure for our voice-to-voice models (Amazon Bedrock)</td><td>Frankfurt (DE), Stockholm (SE)</td></tr>
+          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>Infrastructure for our voice-to-voice model for Flemish calls (Azure AI, EU Data Zone)</td><td>European Union</td></tr>
         </tbody>
       </table></div>
       <p>Optional integrations that <strong>you</strong> turn on (for example your practice management system or a helpdesk tool) are your own providers. Dattivox sends them only the data each action needs.</p>
@@ -584,6 +608,8 @@
       </li>
     </ul>
 
+    <p class="more"><a href="#fr-models">Nos propres modèles, ou un service d'IA externe ? Comment nous les faisons tourner →</a></p>
+
     <div class="block">
       <div class="block-head">
         <div class="eyebrow">Chiffrement selon votre cas d'usage</div>
@@ -630,6 +656,7 @@
           <li><a href="#fr-residency">Localisation des données</a></li>
           <li><a href="#fr-gdpr">Conformité au RGPD</a></li>
           <li><a href="#fr-ai-act">Conformité à l'AI Act</a></li>
+          <li><a href="#fr-models">Les modèles d'IA utilisés, et qui les fait tourner</a></li>
           <li><a href="#fr-resp">Vos responsabilités</a></li>
           <li><a href="#fr-sub">Sous-traitants ultérieurs</a></li>
           <li><a href="#fr-contact">Contact</a></li>
@@ -662,14 +689,14 @@
         <div class="flow-eu">
           <div class="label">Dattivox · AWS Europe</div>
           <div class="flow-step"><div class="label">Gestion des appels · Francfort, Allemagne</div><p>Reçoit l'appel et transmet l'audio en temps réel. Applique les règles que vous fixez : actions autorisées, heures d'ouverture.</p></div>
-          <div class="flow-step"><div class="label">IA vocale · Stockholm, Suède</div><p>Amazon Nova Sonic comprend et parle l'anglais, le français et l'allemand.</p></div>
+          <div class="flow-step"><div class="label">Modèles voice-to-voice Dattivox · Stockholm, Suède</div><p>Nos modèles voice-to-voice écoutent l'appelant et lui répondent dans un langage naturel, en anglais, en français et en allemand.</p></div>
           <div class="flow-step"><div class="label">Stockage · Francfort, Allemagne</div><p>Transcriptions et statistiques d'appels, dans des tables chiffrées qui vous sont réservées. Votre configuration : parcours d'appel, instructions, heures d'ouverture.</p></div>
           <div class="flow-step"><div class="label">Console d'administration · Francfort</div><p>Connexion obligatoire.</p></div>
         </div>
         <div class="flow-arrow" aria-hidden="true">↓<span>uniquement pour les actions que vous activez</span></div>
         <div class="flow-step"><div class="label">Vos propres systèmes</div><p>Par exemple votre logiciel de gestion de cabinet.</p></div>
       </div>
-      <p>Les <strong>appels en néerlandais</strong> sont traités par le service d'IA vocale de Microsoft Azure, déployé dans une <strong>EU Data Zone</strong> : Microsoft traite les données uniquement au sein de l'Union européenne.</p>
+      <p>Les <strong>appels en flamand</strong> passent par notre modèle voice-to-voice hébergé sur Microsoft Azure, dans une <strong>EU Data Zone</strong> : Microsoft traite les données uniquement au sein de l'Union européenne.</p>
 
       <h3>Où chaque type de donnée est traité</h3>
       <div class="shell"><table>
@@ -680,7 +707,7 @@
           <tr><th scope="row">Détails des rendez-vous</th><td>Francfort</td><td>Dans votre propre logiciel de gestion</td></tr>
           <tr><th scope="row">Journaux système</th><td>Francfort</td><td>Francfort, numéros masqués, supprimés après 30 jours</td></tr>
           <tr><th scope="row">Comptes administrateurs et configuration</th><td>Francfort</td><td>Francfort, chiffrés</td></tr>
-          <tr><th scope="row">IA des appels en néerlandais</th><td>Microsoft Azure, EU Data Zone</td><td>Non stockées par Microsoft</td></tr>
+          <tr><th scope="row">Modèle voice-to-voice pour les appels en flamand</th><td>Microsoft Azure, EU Data Zone</td><td>Non stockées par Microsoft</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -689,8 +716,8 @@
       <h2>Localisation des données : vos données restent en Europe</h2>
       <ul>
         <li><strong>Hébergement.</strong> Toute l'infrastructure Dattivox tourne sur Amazon Web Services dans la région de <strong>Francfort (Allemagne)</strong>. Le traitement vocal par IA a lieu dans la région de <strong>Stockholm (Suède)</strong>. Les deux se trouvent dans l'Union européenne.</li>
-        <li><strong>Des modèles d'IA uniquement européens.</strong> Chaque modèle d'IA utilisé par la plateforme (le modèle vocal et les modèles plus petits qui rédigent les résumés et vérifient le consentement) tourne dans une région de l'UE ou via un profil de routage <em>EU-only</em>. Avec un tel profil, les requêtes sont servies uniquement depuis des centres de données européens.</li>
-        <li><strong>Aucun entraînement d'IA sur vos données.</strong> Amazon Bedrock et Microsoft Azure OpenAI n'utilisent pas vos instructions, conversations ou résultats pour entraîner leurs modèles, et ne les partagent pas avec les éditeurs de modèles.</li>
+        <li><strong>Des modèles d'IA uniquement européens.</strong> Chaque modèle d'IA utilisé par la plateforme (nos modèles voice-to-voice et les modèles plus petits qui rédigent les résumés et vérifient le consentement) tourne dans une région de l'UE ou via un profil de routage <em>EU-only</em>. Avec un tel profil, les requêtes sont servies uniquement depuis des centres de données européens.</li>
+        <li><strong>Aucun entraînement d'IA sur vos données.</strong> Les plateformes cloud qui font tourner nos modèles, Amazon Bedrock et Microsoft Azure, n'utilisent pas vos instructions, conversations ou résultats pour entraîner des modèles, et ne les partagent pas avec les éditeurs de modèles.</li>
         <li><strong>Aucun opérateur téléphonique tiers.</strong> Dans la configuration standard, votre central se connecte <strong>directement</strong> à Dattivox. L'audio ne passe par aucun opérateur de téléphonie extérieur.</li>
         <li><strong>Une région par client, si nécessaire.</strong> Si votre organisation doit conserver ses données dans une région précise de l'UE, vos tables peuvent y être placées.</li>
         <li><strong>Les sauvegardes</strong> restent dans la même région européenne que les données.</li>
@@ -707,7 +734,7 @@
         <tbody>
           <tr><th scope="row">Responsable du traitement</th><td>Votre organisation</td><td>Décide pourquoi et comment les données des appelants sont traitées (par exemple pour gérer les rendez-vous)</td></tr>
           <tr><th scope="row">Sous-traitant</th><td>Dattivox</td><td>Traite les données des appelants uniquement sur vos instructions documentées, dans le cadre d'un contrat de sous-traitance (art. 28 RGPD)</td></tr>
-          <tr><th scope="row">Sous-traitants ultérieurs</th><td>Amazon Web Services (UE), Microsoft Azure (EU Data Zone, appels en néerlandais uniquement)</td><td>Hébergement et traitement par IA, chacun selon ses propres conditions de traitement RGPD</td></tr>
+          <tr><th scope="row">Sous-traitants ultérieurs</th><td>Amazon Web Services (UE), Microsoft Azure (EU Data Zone, appels en flamand uniquement)</td><td>Hébergement et traitement par IA, chacun selon ses propres conditions de traitement RGPD</td></tr>
         </tbody>
       </table></div>
       <p>Dattivox signe un <strong>contrat de sous-traitance (DPA)</strong> avec chaque client. Le DPA liste tous les sous-traitants ultérieurs. Nous vous prévenons à l'avance avant d'en ajouter ou d'en remplacer un.</p>
@@ -842,7 +869,26 @@
       </ul>
 
       <h3>Modèles d'IA à usage général</h3>
-      <p>Les modèles de langage sous-jacents (Amazon Nova et Microsoft Azure OpenAI) sont des modèles d'IA à usage général. Leurs fournisseurs, Amazon et Microsoft, assument les obligations qui s'appliquent aux fournisseurs de ces modèles (art. 53). Dattivox s'appuie sur ces modèles et y ajoute ses propres contrôles.</p>
+      <p>Les modèles voice-to-voice de Dattivox reposent sur des modèles d'IA à usage général d'Amazon (Amazon Nova) et de Microsoft (Azure OpenAI). En tant que fournisseurs de ces modèles, Amazon et Microsoft assument les obligations qui s'appliquent aux fournisseurs de modèles d'IA à usage général (art. 53). Dattivox s'appuie sur ces modèles et y ajoute ses propres contrôles.</p>
+
+      <div class="callout" id="fr-models">
+        <p><strong>Quels modèles d'IA Dattivox utilise-t-il ?</strong></p>
+        <ul>
+          <li><strong>Appels en anglais, français et allemand :</strong> Amazon Nova Sonic, un modèle voice-to-voice, via Amazon Bedrock à Stockholm (eu-north-1).</li>
+          <li><strong>Appels en flamand :</strong> un modèle voice-to-voice via Microsoft Azure OpenAI, dans une EU Data Zone.</li>
+          <li><strong>Résumés et vérification du consentement :</strong> des modèles de langage plus petits, exécutés dans une région de l'UE ou via un profil de routage EU-only.</li>
+        </ul>
+        <p>Nous choisissons et configurons ces modèles, et y ajoutons nos propres contrôles. Les modèles peuvent évoluer lorsque de meilleurs modèles apparaissent ; si un changement implique un nouveau sous-traitant ultérieur, nous vous prévenons à l'avance.</p>
+        <p class="q2"><strong>Est-ce votre propre modèle, ou un service d'IA externe ?</strong></p>
+        <p>Nous n'entraînons pas de modèles de base à partir de zéro. Nous choisissons des modèles voice-to-voice de pointe, les configurons pour vos appels et les faisons tourner sous nos propres contrôles. Ce que cela signifie pour vos données :</p>
+        <ul>
+          <li><strong>Privé, pas public.</strong> Les modèles tournent comme services professionnels dans nos propres comptes cloud AWS et Microsoft, dans des régions de l'UE. Vos appels ne passent jamais par ChatGPT ni par une application d'IA grand public.</li>
+          <li><strong>Les éditeurs des modèles ne voient jamais vos données.</strong> Amazon et Microsoft hébergent eux-mêmes les modèles. OpenAI n'a aucun accès aux appels traités via Azure OpenAI.</li>
+          <li><strong>Rien n'est conservé, rien n'est appris.</strong> Les fournisseurs ne conservent pas vos appels, ne les utilisent pas pour entraîner des modèles et ne les partagent pas.</li>
+          <li><strong>Personne d'autre entre les deux.</strong> AWS et Microsoft sont nos sous-traitants ultérieurs déclarés. Aucune autre entreprise d'IA ne reçoit vos données.</li>
+          <li><strong>Dattivox fait le reste.</strong> Votre parcours d'appel, les actions que vous autorisez, le contrôle distinct avant une réservation, les transferts vers votre équipe et les heures d'ouverture : tout cela vient de Dattivox, pas du modèle.</li>
+        </ul>
+      </div>
 
       <h3>Maîtrise de l'IA (art. 4)</h3>
       <p>Dattivox fournit une documentation utilisateur en quatre langues et un accompagnement de votre équipe au démarrage, pour que les personnes qui configurent et supervisent l'assistant comprennent ce qu'il peut faire et ce qu'il ne peut pas faire.</p>
@@ -868,8 +914,8 @@
       <div class="shell"><table>
         <thead><tr><th scope="col">Sous-traitant ultérieur</th><th scope="col">Service</th><th scope="col">Lieu de traitement</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hébergement, base de données, stockage, modèles d'IA (Amazon Bedrock)</td><td>Francfort (DE), Stockholm (SE)</td></tr>
-          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>IA vocale pour les appels en néerlandais (Azure AI, EU Data Zone)</td><td>Union européenne</td></tr>
+          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hébergement, base de données, stockage et infrastructure de nos modèles voice-to-voice (Amazon Bedrock)</td><td>Francfort (DE), Stockholm (SE)</td></tr>
+          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>Infrastructure de notre modèle voice-to-voice pour les appels en flamand (Azure AI, EU Data Zone)</td><td>Union européenne</td></tr>
         </tbody>
       </table></div>
       <p>Les intégrations facultatives que <strong>vous</strong> activez (par exemple votre logiciel de gestion de cabinet ou un outil de helpdesk) sont vos propres fournisseurs. Dattivox ne leur envoie que les données nécessaires à chaque action.</p>
@@ -932,6 +978,8 @@
       </li>
     </ul>
 
+    <p class="more"><a href="#nl-models">Eigen modellen of een externe AI-dienst? Zo laten we ze draaien →</a></p>
+
     <div class="block">
       <div class="block-head">
         <div class="eyebrow">Versleuteling volgens uw gebruik</div>
@@ -978,6 +1026,7 @@
           <li><a href="#nl-residency">Locatie van de gegevens</a></li>
           <li><a href="#nl-gdpr">Naleving van de AVG</a></li>
           <li><a href="#nl-ai-act">Naleving van de AI-verordening</a></li>
+          <li><a href="#nl-models">Welke AI-modellen we gebruiken, en wie ze draait</a></li>
           <li><a href="#nl-resp">Uw verantwoordelijkheden</a></li>
           <li><a href="#nl-sub">Subverwerkers</a></li>
           <li><a href="#nl-contact">Contact</a></li>
@@ -1010,14 +1059,14 @@
         <div class="flow-eu">
           <div class="label">Dattivox · AWS Europa</div>
           <div class="flow-step"><div class="label">Gespreksafhandeling · Frankfurt, Duitsland</div><p>Ontvangt het gesprek en streamt de audio in realtime. Past de regels toe die u instelt: toegestane acties, openingsuren.</p></div>
-          <div class="flow-step"><div class="label">Spraak-AI · Stockholm, Zweden</div><p>Amazon Nova Sonic begrijpt en spreekt Engels, Frans en Duits.</p></div>
+          <div class="flow-step"><div class="label">Dattivox voice-to-voice-modellen · Stockholm, Zweden</div><p>Onze voice-to-voice-modellen luisteren naar de beller en antwoorden in natuurlijke spraak, in het Engels, Frans en Duits.</p></div>
           <div class="flow-step"><div class="label">Opslag · Frankfurt, Duitsland</div><p>Transcripties en statistieken van gesprekken, in versleutelde tabellen die voor u gereserveerd zijn. Uw configuratie: gespreksverloop, instructies, openingsuren.</p></div>
           <div class="flow-step"><div class="label">Beheerconsole · Frankfurt</div><p>Aanmelden verplicht.</p></div>
         </div>
         <div class="flow-arrow" aria-hidden="true">↓<span>alleen voor acties die u inschakelt</span></div>
         <div class="flow-step"><div class="label">Uw eigen systemen</div><p>Bijvoorbeeld uw praktijkbeheersoftware.</p></div>
       </div>
-      <p><strong>Nederlandstalige gesprekken</strong> worden verwerkt door de spraak-AI-dienst van Microsoft Azure, ingezet in een <strong>EU Data Zone</strong>: Microsoft verwerkt de gegevens uitsluitend binnen de Europese Unie.</p>
+      <p><strong>Vlaamse gesprekken</strong> lopen via ons voice-to-voice-model op Microsoft Azure, in een <strong>EU Data Zone</strong>: Microsoft verwerkt de gegevens uitsluitend binnen de Europese Unie.</p>
 
       <h3>Waar elk soort gegevens wordt verwerkt</h3>
       <div class="shell"><table>
@@ -1028,7 +1077,7 @@
           <tr><th scope="row">Afspraakgegevens</th><td>Frankfurt</td><td>In uw eigen praktijkbeheersoftware</td></tr>
           <tr><th scope="row">Systeemlogs</th><td>Frankfurt</td><td>Frankfurt, telefoonnummers gemaskeerd, gewist na 30 dagen</td></tr>
           <tr><th scope="row">Beheerdersaccounts en configuratie</th><td>Frankfurt</td><td>Frankfurt, versleuteld</td></tr>
-          <tr><th scope="row">AI voor Nederlandstalige gesprekken</th><td>Microsoft Azure, EU Data Zone</td><td>Niet opgeslagen door Microsoft</td></tr>
+          <tr><th scope="row">Voice-to-voice-model voor Vlaamse gesprekken</th><td>Microsoft Azure, EU Data Zone</td><td>Niet opgeslagen door Microsoft</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -1037,8 +1086,8 @@
       <h2>Locatie van de gegevens: uw gegevens blijven in Europa</h2>
       <ul>
         <li><strong>Hosting.</strong> De volledige infrastructuur van Dattivox draait op Amazon Web Services in de regio <strong>Frankfurt (Duitsland)</strong>. De spraakverwerking door AI gebeurt in de regio <strong>Stockholm (Zweden)</strong>. Beide liggen in de Europese Unie.</li>
-        <li><strong>Uitsluitend Europese AI-modellen.</strong> Elk AI-model dat het platform gebruikt (het spraakmodel en de kleinere modellen die samenvattingen schrijven en toestemming controleren) draait in een EU-regio of via een <em>EU-only</em>-routeringsprofiel. Met zo'n profiel worden verzoeken uitsluitend vanuit Europese datacenters behandeld.</li>
-        <li><strong>Geen AI-training op uw gegevens.</strong> Amazon Bedrock en Microsoft Azure OpenAI gebruiken uw instructies, gesprekken of resultaten niet om hun modellen te trainen, en delen ze niet met de makers van de modellen.</li>
+        <li><strong>Uitsluitend Europese AI-modellen.</strong> Elk AI-model dat het platform gebruikt (onze voice-to-voice-modellen en de kleinere modellen die samenvattingen schrijven en toestemming controleren) draait in een EU-regio of via een <em>EU-only</em>-routeringsprofiel. Met zo'n profiel worden verzoeken uitsluitend vanuit Europese datacenters behandeld.</li>
+        <li><strong>Geen AI-training op uw gegevens.</strong> De cloudplatformen waarop onze modellen draaien, Amazon Bedrock en Microsoft Azure, gebruiken uw instructies, gesprekken of resultaten niet om modellen te trainen, en delen ze niet met de makers van de modellen.</li>
         <li><strong>Geen externe telefoonprovider.</strong> In de standaardopstelling maakt uw telefooncentrale <strong>rechtstreeks</strong> verbinding met Dattivox. De audio passeert geen externe telefonieprovider.</li>
         <li><strong>Een regio per klant, indien nodig.</strong> Moet uw organisatie haar gegevens in een specifieke EU-regio bewaren, dan kunnen uw tabellen daar worden geplaatst.</li>
         <li><strong>Back-ups</strong> blijven in dezelfde Europese regio als de gegevens.</li>
@@ -1055,7 +1104,7 @@
         <tbody>
           <tr><th scope="row">Verwerkingsverantwoordelijke</th><td>Uw organisatie</td><td>Beslist waarom en hoe gegevens van bellers worden verwerkt (bijvoorbeeld om afspraken te beheren)</td></tr>
           <tr><th scope="row">Verwerker</th><td>Dattivox</td><td>Verwerkt gegevens van bellers uitsluitend volgens uw gedocumenteerde instructies, onder een verwerkersovereenkomst (art. 28 AVG)</td></tr>
-          <tr><th scope="row">Subverwerkers</th><td>Amazon Web Services (EU), Microsoft Azure (EU Data Zone, alleen Nederlandstalige gesprekken)</td><td>Hosting en AI-verwerking, elk onder hun eigen AVG-verwerkingsvoorwaarden</td></tr>
+          <tr><th scope="row">Subverwerkers</th><td>Amazon Web Services (EU), Microsoft Azure (EU Data Zone, alleen Vlaamse gesprekken)</td><td>Hosting en AI-verwerking, elk onder hun eigen AVG-verwerkingsvoorwaarden</td></tr>
         </tbody>
       </table></div>
       <p>Dattivox ondertekent met elke klant een <strong>verwerkersovereenkomst (DPA)</strong>. De DPA vermeldt alle subverwerkers. We laten het u vooraf weten voordat we er een toevoegen of vervangen.</p>
@@ -1190,7 +1239,26 @@
       </ul>
 
       <h3>AI-modellen voor algemene doeleinden</h3>
-      <p>De onderliggende taalmodellen (Amazon Nova en Microsoft Azure OpenAI) zijn AI-modellen voor algemene doeleinden. Hun aanbieders, Amazon en Microsoft, nemen de verplichtingen op zich die voor aanbieders van zulke modellen gelden (art. 53). Dattivox bouwt op deze modellen en voegt er eigen controles aan toe.</p>
+      <p>De voice-to-voice-modellen van Dattivox zijn gebouwd op AI-modellen voor algemene doeleinden van Amazon (Amazon Nova) en Microsoft (Azure OpenAI). Als aanbieders van die modellen nemen Amazon en Microsoft de verplichtingen op zich die gelden voor aanbieders van AI-modellen voor algemene doeleinden (art. 53). Dattivox bouwt op deze modellen en voegt er eigen controles aan toe.</p>
+
+      <div class="callout" id="nl-models">
+        <p><strong>Welke AI-modellen gebruikt Dattivox?</strong></p>
+        <ul>
+          <li><strong>Gesprekken in het Engels, Frans en Duits:</strong> Amazon Nova Sonic, een voice-to-voice-model, via Amazon Bedrock in Stockholm (eu-north-1).</li>
+          <li><strong>Vlaamse gesprekken:</strong> een voice-to-voice-model via Microsoft Azure OpenAI, in een EU Data Zone.</li>
+          <li><strong>Samenvattingen en toestemmingscontrole:</strong> kleinere taalmodellen, in een EU-regio of via een EU-only-routeringsprofiel.</li>
+        </ul>
+        <p>Wij kiezen en configureren deze modellen en voegen er eigen controles aan toe. De modellen kunnen veranderen wanneer er betere beschikbaar komen; als een wijziging een nieuwe subverwerker betekent, laten we het u vooraf weten.</p>
+        <p class="q2"><strong>Is het jullie eigen model, of een externe AI-dienst?</strong></p>
+        <p>We trainen geen basismodellen van nul. We kiezen toonaangevende voice-to-voice-modellen, stellen ze in voor uw gesprekken en laten ze draaien onder onze eigen controles. Wat dat betekent voor uw gegevens:</p>
+        <ul>
+          <li><strong>Privé, niet publiek.</strong> De modellen draaien als zakelijke diensten in onze eigen cloudaccounts bij AWS en Microsoft, in EU-regio's. Uw gesprekken gaan nooit naar ChatGPT of een andere publieke AI-app.</li>
+          <li><strong>De makers van de modellen zien uw gegevens nooit.</strong> Amazon en Microsoft hosten de modellen zelf. OpenAI heeft geen toegang tot gesprekken die via Azure OpenAI lopen.</li>
+          <li><strong>Niets bewaard, niets aangeleerd.</strong> De providers bewaren uw gesprekken niet, gebruiken ze niet om modellen te trainen en delen ze niet.</li>
+          <li><strong>Niemand anders ertussen.</strong> AWS en Microsoft zijn onze vermelde subverwerkers. Geen enkel ander AI-bedrijf ontvangt uw gegevens.</li>
+          <li><strong>Dattivox doet de rest.</strong> Uw gespreksverloop, de acties die u toestaat, de aparte controle vóór een boeking, het doorverbinden naar uw team en de openingsuren: dat komt allemaal van Dattivox, niet van het model.</li>
+        </ul>
+      </div>
 
       <h3>AI-geletterdheid (art. 4)</h3>
       <p>Dattivox levert gebruikersdocumentatie in vier talen en een opstartbegeleiding voor uw team, zodat de mensen die de assistent instellen en opvolgen begrijpen wat het wel en niet kan.</p>
@@ -1216,8 +1284,8 @@
       <div class="shell"><table>
         <thead><tr><th scope="col">Subverwerker</th><th scope="col">Dienst</th><th scope="col">Locatie van de verwerking</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hosting, database, opslag, AI-modellen (Amazon Bedrock)</td><td>Frankfurt (DE), Stockholm (SE)</td></tr>
-          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>Spraak-AI voor Nederlandstalige gesprekken (Azure AI, EU Data Zone)</td><td>Europese Unie</td></tr>
+          <tr><th scope="row">Amazon Web Services EMEA SARL</th><td>Hosting, database, opslag en de infrastructuur voor onze voice-to-voice-modellen (Amazon Bedrock)</td><td>Frankfurt (DE), Stockholm (SE)</td></tr>
+          <tr><th scope="row">Microsoft Ireland Operations Ltd</th><td>Infrastructuur voor ons voice-to-voice-model voor Vlaamse gesprekken (Azure AI, EU Data Zone)</td><td>Europese Unie</td></tr>
         </tbody>
       </table></div>
       <p>Optionele koppelingen die <strong>u</strong> inschakelt (bijvoorbeeld uw praktijkbeheersoftware of een helpdesktool) zijn uw eigen leveranciers. Dattivox stuurt hen alleen de gegevens die elke actie nodig heeft.</p>
@@ -1252,6 +1320,8 @@
     };
 
     function initial() {
+      var h = /^#(en|fr|nl)-/.exec(location.hash);
+      if (h) return h[1];
       var q = new URLSearchParams(location.search).get('lang');
       if (LANGS.indexOf(q) > -1) return q;
       var saved = null;
@@ -1280,6 +1350,16 @@
     });
 
     apply(initial());
+
+    // Switch language when only the #fr-…/#nl-… part of the address changes (no reload).
+    window.addEventListener('hashchange', function () {
+      var h = /^#(en|fr|nl)-/.exec(location.hash);
+      if (h && document.documentElement.lang !== h[1]) {
+        apply(h[1]);
+        var el = document.getElementById(location.hash.slice(1));
+        if (el) el.scrollIntoView();
+      }
+    });
   })();
 </script>
 </body>
